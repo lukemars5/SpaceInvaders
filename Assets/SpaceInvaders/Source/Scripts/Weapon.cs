@@ -7,10 +7,10 @@ public class Weapon : ScriptableObject
 {
     [SerializeField] private string m_name;
 
+    public float Damage { get; private set; }
+    public float FireRate { get; private set; }
     [SerializeField] private float m_damage;
-    [HideInInspector] public float actualDamage;
     [SerializeField] private float m_fireRate;
-    [HideInInspector] public float actualFireRate;
     [SerializeField] private float m_projectilesPerShot;
     [SerializeField] private float m_spread;
 
@@ -26,8 +26,8 @@ public class Weapon : ScriptableObject
 
     private void OnEnable()
     {
-        actualDamage = m_damage / m_projectilesPerShot;
-        actualFireRate = 60 / m_fireRate;
+        Damage = m_damage / m_projectilesPerShot;
+        FireRate = 60 / m_fireRate;
     }
 
     public void Fire(Vector3 spawnPosition)

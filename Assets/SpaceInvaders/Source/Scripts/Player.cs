@@ -12,16 +12,15 @@ public class Player : MonoBehaviour
     private Vector2 m_direction;
 
     private Transform m_muzzle;
+    public Weapon CurrentWeapon { get; private set; }
+    [SerializeField] private Weapon[] m_weapons;
 
     [SerializeField] private KeyCode m_fire = KeyCode.Space;
-
-    [SerializeField] private Weapon[] m_weapons;
-    private Weapon m_currentWeapon;
 
     void Awake()
     {
         m_muzzle = transform.Find("MuzzlePosition");
-        m_currentWeapon = m_weapons[0];
+        CurrentWeapon = m_weapons[0];
     }
 
     void Update()
@@ -36,24 +35,24 @@ public class Player : MonoBehaviour
         m_direction = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
         m_direction.Normalize();
 
-        switch (m_currentWeapon.fireMode)
+        switch (CurrentWeapon.fireMode)
         {
             case Weapon.FireMode.Semi:
                 if (Input.GetKeyDown(m_fire) && m_canFire)
                 {
-                    m_currentWeapon.Fire(m_muzzle.position);
+                    CurrentWeapon.Fire(m_muzzle.position);
                     m_canFire = false;
 
-                    Invoke(nameof(ResetCanFire), m_currentWeapon.actualFireRate);
+                    Invoke(nameof(ResetCanFire), CurrentWeapon.FireRate);
                 }
                 break;
             case Weapon.FireMode.Automatic:
                 if (Input.GetKey(m_fire) && m_canFire)
                 {
-                    m_currentWeapon.Fire(m_muzzle.position);
+                    CurrentWeapon.Fire(m_muzzle.position);
                     m_canFire = false;
 
-                    Invoke(nameof(ResetCanFire), m_currentWeapon.actualFireRate);
+                    Invoke(nameof(ResetCanFire), CurrentWeapon.FireRate);
                 }
                 break;
             default:
@@ -73,23 +72,23 @@ public class Player : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
-            m_currentWeapon = m_weapons[0];
+            CurrentWeapon = m_weapons[0];
         }
         else if (Input.GetKeyDown(KeyCode.Alpha2))
         {
-            m_currentWeapon = m_weapons[1];
+            CurrentWeapon = m_weapons[1];
         }
         else if (Input.GetKeyDown(KeyCode.Alpha3))
         {
-            m_currentWeapon = m_weapons[2];
+            CurrentWeapon = m_weapons[2];
         }
         else if (Input.GetKeyDown(KeyCode.Alpha4))
         {
-            m_currentWeapon = m_weapons[3];
+            CurrentWeapon = m_weapons[3];
         }
         else if (Input.GetKeyDown(KeyCode.Alpha5))
         {
-            m_currentWeapon = m_weapons[4];
+            CurrentWeapon = m_weapons[4];
         }
     }
 }

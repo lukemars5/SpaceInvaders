@@ -11,12 +11,14 @@ public class HomingProjectile : Projectile
     [SerializeField] private float m_rotateSpeed;
 
     private Transform m_target;
+    private EnemyManager m_enemyManager;
 
     private void Start()
     {
         m_speed = k_baseSpeed;
+        m_enemyManager = FindObjectOfType<EnemyManager>();
 
-        if (gameObject.CompareTag("PlayerProjectile"))
+        if (gameObject.CompareTag("PlayerProjectile") && m_enemyManager.EnemyCount > 0)
         {
             m_target = GameObject.FindGameObjectWithTag("Enemy").transform;
         }
@@ -49,6 +51,10 @@ public class HomingProjectile : Projectile
             }
 
             transform.Rotate(Vector3.forward * rotateAmount * m_rotateSpeed * Time.deltaTime);
+        }
+        else if(m_target == null && m_enemyManager.EnemyCount > 0)
+        {
+            m_target = GameObject.FindGameObjectWithTag("Enemy").transform;
         }
         else
         {
