@@ -245,12 +245,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyPrefabs:
-  - {fileID: 5164170441926417140, guid: 02ba9e2d1ac66b04abc1cdb413e70c68, type: 3}
-  - {fileID: 5164170441926417140, guid: 02ba9e2d1ac66b04abc1cdb413e70c68, type: 3}
-  - {fileID: 7038111426775536650, guid: 5883b688bc0fd5d4aaa2aa3a0f898b54, type: 3}
-  - {fileID: 7038111426775536650, guid: 5883b688bc0fd5d4aaa2aa3a0f898b54, type: 3}
   - {fileID: 4736690623299882477, guid: 569f1935973e86143a8b90ad09ab521a, type: 3}
   - {fileID: 4736690623299882477, guid: 569f1935973e86143a8b90ad09ab521a, type: 3}
+  - {fileID: 7038111426775536650, guid: 5883b688bc0fd5d4aaa2aa3a0f898b54, type: 3}
+  - {fileID: 7038111426775536650, guid: 5883b688bc0fd5d4aaa2aa3a0f898b54, type: 3}
+  - {fileID: 5164170441926417140, guid: 02ba9e2d1ac66b04abc1cdb413e70c68, type: 3}
+  - {fileID: 5164170441926417140, guid: 02ba9e2d1ac66b04abc1cdb413e70c68, type: 3}
 --- !u!4 &537728405
 Transform:
   m_ObjectHideFlags: 0

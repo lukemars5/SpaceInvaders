@@ -33,6 +33,13 @@ public class HomingProjectile : Projectile
 
     public override void Update()
     {
+        RotateToTarget();
+
+        base.Update();
+    }
+
+    private void RotateToTarget()
+    {
         if (m_target != null)
         {
             Vector3 direction = m_target.position - transform.position;
@@ -53,7 +60,7 @@ public class HomingProjectile : Projectile
 
             transform.Rotate(Vector3.forward * rotateAmount * m_rotateSpeed * Time.deltaTime);
         }
-        else if(m_target == null && gameObject.CompareTag("PlayerProjectile") && m_enemyManager.EnemyCount > 0)
+        else if (m_target == null && gameObject.CompareTag("PlayerProjectile") && m_enemyManager.EnemyCount > 0)
         {
             m_target = FindClosestEnemy(GameObject.FindGameObjectsWithTag("Enemy").Select(enemy => enemy.transform).ToArray());
         }
@@ -61,8 +68,6 @@ public class HomingProjectile : Projectile
         {
             m_speed = k_noTargetSpeed;
         }
-
-        base.Update();
     }
 
     private Transform FindClosestEnemy(Transform[] enemies)

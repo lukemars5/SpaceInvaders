@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_name: Missile
   m_damage: 75
-  actualDamage: 75
+  m_damageRadius: 2.5
   m_fireRate: 60
-  actualFireRate: 1
   m_projectilesPerShot: 1
   m_spread: 0
   m_projectile: {fileID: 791866958179328457, guid: 552dc8c3972e8c14abbe2850dc5ae7cd, type: 3}

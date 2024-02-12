@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Projectile : MonoBehaviour
@@ -35,15 +36,39 @@ public class Projectile : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Player") && !gameObject.CompareTag("PlayerProjectile"))
+        if (collision.CompareTag("Player") && gameObject.CompareTag("EnemyProjectile"))
         {
             collision.GetComponent<HealthComponent>().TakeDamage(25);
             Destroy(gameObject);
         }
         else if (collision.CompareTag("Enemy") && gameObject.CompareTag("PlayerProjectile"))
         {
-            collision.GetComponent<HealthComponent>().TakeDamage(m_firedWeapon.Damage);
+            if (m_firedWeapon.DamageRadius > 0)
+            {
+                List<Collider2D> colliders = new List<Collider2D>();
+
+                if (Physics2D.OverlapCircle(transform.position, m_firedWeapon.DamageRadius, new ContactFilter2D().NoFilter(), colliders) > 0)
+                {
+                    foreach (Collider2D collider in colliders)
+                    {
+                        if (collider.CompareTag("Enemy"))
+                        {
+                            collider.GetComponent<HealthComponent>().TakeDamage(CalculateSplashDamage(collider));
+                        }
+                    }
+                }
+            }
+            else
+            {
+                collision.GetComponent<HealthComponent>().TakeDamage(m_firedWeapon.Damage);
+            }
+
             Destroy(gameObject);
         }
+    }
+
+    private float CalculateSplashDamage(Collider2D collider)
+    {
+        return m_firedWeapon.Damage * (1 / Mathf.Sqrt((transform.position - collider.transform.position).magnitude));
     }
 }

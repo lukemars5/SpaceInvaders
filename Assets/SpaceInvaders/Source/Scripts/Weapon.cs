@@ -8,8 +8,10 @@ public class Weapon : ScriptableObject
     [SerializeField] private string m_name;
 
     public float Damage { get; private set; }
+    public float DamageRadius { get; private set; }
     public float FireRate { get; private set; }
     [SerializeField] private float m_damage;
+    [SerializeField] private float m_damageRadius;
     [SerializeField] private float m_fireRate;
     [SerializeField] private float m_projectilesPerShot;
     [SerializeField] private float m_spread;
@@ -27,6 +29,7 @@ public class Weapon : ScriptableObject
     private void OnEnable()
     {
         Damage = m_damage / m_projectilesPerShot;
+        DamageRadius = m_damageRadius;
         FireRate = 60 / m_fireRate;
     }
 
