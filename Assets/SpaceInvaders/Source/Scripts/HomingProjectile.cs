@@ -1,0 +1,60 @@
+using UnityEngine;
+
+public class HomingProjectile : Projectile
+{
+    private const int k_baseSpeed = 10;
+    private const int k_noTargetSpeed = 30;
+    private const int k_slowSpeed = 5;
+    private const int k_fuseTimer = 10;
+
+    private float m_lerpSpeed = 5;
+    [SerializeField] private float m_rotateSpeed;
+
+    private Transform m_target;
+
+    private void Start()
+    {
+        m_speed = k_baseSpeed;
+
+        if (gameObject.CompareTag("PlayerProjectile"))
+        {
+            m_target = GameObject.FindGameObjectWithTag("Enemy").transform;
+        }
+        else if (gameObject.CompareTag("EnemyProjectile"))
+        {
+            m_target = GameObject.FindGameObjectWithTag("Player").transform;
+        }
+
+        Destroy(gameObject, k_fuseTimer);
+    }
+
+    public override void Update()
+    {
+        if (m_target != null)
+        {
+            Vector3 direction = m_target.position - transform.position;
+            direction.Normalize();
+
+            float rotateAmount = Vector3.Cross(transform.up, direction).z;
+            Mathf.Clamp(rotateAmount, -0.75f, 0.75f);
+
+            float blend = Mathf.Pow(0.5f, m_lerpSpeed * Time.deltaTime);
+            if (rotateAmount > 0.25f || rotateAmount < -0.25f)
+            {
+                m_speed = Mathf.Lerp(k_slowSpeed, m_speed, blend);
+            }
+            else
+            {
+                m_speed = Mathf.Lerp(k_baseSpeed, m_speed, blend);
+            }
+
+            transform.Rotate(Vector3.forward * rotateAmount * m_rotateSpeed * Time.deltaTime);
+        }
+        else
+        {
+            m_speed = k_noTargetSpeed;
+        }
+
+        base.Update();
+    }
+}

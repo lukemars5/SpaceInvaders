@@ -1,12 +1,10 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
-    [SerializeField] private float m_speed;
+    public float m_speed;
 
-    void Update()
+    public virtual void Update()
     {
         transform.position += transform.up * m_speed * Time.deltaTime;
 
@@ -26,5 +24,22 @@ public class Projectile : MonoBehaviour
         }
 
         return false;
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player") && !gameObject.CompareTag("PlayerProjectile"))
+        {
+            Destroy(gameObject);
+        }
+        else if (collision.CompareTag("Enemy") && gameObject.CompareTag("PlayerProjectile"))
+        {
+            Destroy(gameObject);
+        }
+        else
+        {
+            Destroy(collision.gameObject);
+            Destroy(gameObject);
+        }
     }
 }

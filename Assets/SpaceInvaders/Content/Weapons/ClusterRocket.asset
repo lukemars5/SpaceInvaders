@@ -19,5 +19,5 @@ MonoBehaviour:
   actualFireRate: 1
   m_projectilesPerShot: 3
   m_spread: 15
-  m_projectile: {fileID: 791866958179328457, guid: 552dc8c3972e8c14abbe2850dc5ae7cd, type: 3}
+  m_projectile: {fileID: 791866958179328457, guid: f0e8a160765528541ac3ebcec217b602, type: 3}
   fireMode: 0
