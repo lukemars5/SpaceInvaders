@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 public class HomingProjectile : Projectile
@@ -20,7 +21,7 @@ public class HomingProjectile : Projectile
 
         if (gameObject.CompareTag("PlayerProjectile") && m_enemyManager.EnemyCount > 0)
         {
-            m_target = GameObject.FindGameObjectWithTag("Enemy").transform;
+            m_target = FindClosestEnemy(GameObject.FindGameObjectsWithTag("Enemy").Select(enemy => enemy.transform).ToArray());
         }
         else if (gameObject.CompareTag("EnemyProjectile"))
         {
@@ -52,9 +53,9 @@ public class HomingProjectile : Projectile
 
             transform.Rotate(Vector3.forward * rotateAmount * m_rotateSpeed * Time.deltaTime);
         }
-        else if(m_target == null && m_enemyManager.EnemyCount > 0)
+        else if(m_target == null && gameObject.CompareTag("PlayerProjectile") && m_enemyManager.EnemyCount > 0)
         {
-            m_target = GameObject.FindGameObjectWithTag("Enemy").transform;
+            m_target = FindClosestEnemy(GameObject.FindGameObjectsWithTag("Enemy").Select(enemy => enemy.transform).ToArray());
         }
         else
         {
@@ -62,5 +63,24 @@ public class HomingProjectile : Projectile
         }
 
         base.Update();
+    }
+
+    private Transform FindClosestEnemy(Transform[] enemies)
+    {
+        Transform closestEnemy = null;
+        float closestDistance = Mathf.Infinity;
+
+        foreach (Transform enemy in enemies)
+        {
+            float distance = Vector3.Distance(transform.position, enemy.position);
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closestEnemy = enemy;
+            }
+        }
+
+        return closestEnemy;
     }
 }
