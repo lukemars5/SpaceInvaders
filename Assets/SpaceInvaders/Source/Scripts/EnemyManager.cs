@@ -13,8 +13,6 @@ public class EnemyManager : MonoBehaviour
 
     private Vector3 m_direction = Vector3.right;
 
-    //private float m_width;
-    //private float m_height;
     private const float k_spawnSpacing = 2f;
 
     void Start()

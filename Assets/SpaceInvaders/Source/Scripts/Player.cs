@@ -91,4 +91,11 @@ public class Player : MonoBehaviour
             CurrentWeapon = m_weapons[4];
         }
     }
+
+    void OnDestroy()
+    {
+        GameManager gameManager = FindObjectOfType<GameManager>();
+
+        gameManager.GameOver();
+    }
 }

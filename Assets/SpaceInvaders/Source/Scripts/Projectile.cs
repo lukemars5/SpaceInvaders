@@ -9,7 +9,14 @@ public class Projectile : MonoBehaviour
 
     private void Awake()
     {
-        m_firedWeapon = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>().CurrentWeapon;
+        if (gameObject.CompareTag("PlayerProjectile"))
+        {
+            m_firedWeapon = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>().CurrentWeapon;
+        }
+        else
+        {
+            m_firedWeapon = null;
+        }
     }
 
     public virtual void Update()
@@ -38,7 +45,8 @@ public class Projectile : MonoBehaviour
     {
         if (collision.CompareTag("Player") && gameObject.CompareTag("EnemyProjectile"))
         {
-            collision.GetComponent<HealthComponent>().TakeDamage(25);
+            //collision.GetComponent<HealthComponent>().TakeDamage(25);
+            Destroy(collision.gameObject);
             Destroy(gameObject);
         }
         else if (collision.CompareTag("Enemy") && gameObject.CompareTag("PlayerProjectile"))

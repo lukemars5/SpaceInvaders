@@ -13,17 +13,23 @@ public class HomingProjectile : Projectile
 
     private Transform m_target;
     private EnemyManager m_enemyManager;
+    private GameManager m_gameManager;
+
+    private void Awake()
+    {
+        m_enemyManager = FindObjectOfType<EnemyManager>();
+        m_gameManager = FindObjectOfType<GameManager>();
+    }
 
     private void Start()
     {
         m_speed = k_baseSpeed;
-        m_enemyManager = FindObjectOfType<EnemyManager>();
 
         if (gameObject.CompareTag("PlayerProjectile") && m_enemyManager.EnemyCount > 0)
         {
             m_target = FindClosestEnemy(GameObject.FindGameObjectsWithTag("Enemy").Select(enemy => enemy.transform).ToArray());
         }
-        else if (gameObject.CompareTag("EnemyProjectile"))
+        else if (gameObject.CompareTag("EnemyProjectile") && m_gameManager.Player != null)
         {
             m_target = GameObject.FindGameObjectWithTag("Player").transform;
         }
