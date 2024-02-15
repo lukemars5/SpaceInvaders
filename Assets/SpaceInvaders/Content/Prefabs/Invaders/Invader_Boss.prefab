@@ -9,6 +9,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -7329155562829495429, guid: 9a6ef7fcec3e2954e87bf60fd76a6b0e, type: 3}
+      propertyPath: m_speed
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -7329155562829495429, guid: 9a6ef7fcec3e2954e87bf60fd76a6b0e, type: 3}
       propertyPath: m_sprites.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -22,7 +26,7 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: 811a752a251b8704c920d835580112ce, type: 3}
     - target: {fileID: 2172734952473028896, guid: 9a6ef7fcec3e2954e87bf60fd76a6b0e, type: 3}
       propertyPath: m_maxHealth
-      value: 500
+      value: 350
       objectReference: {fileID: 0}
     - target: {fileID: 2259187632482924454, guid: 9a6ef7fcec3e2954e87bf60fd76a6b0e, type: 3}
       propertyPath: m_Size.x
@@ -131,5 +135,26 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8085813725053039960, guid: 9a6ef7fcec3e2954e87bf60fd76a6b0e, type: 3}
+      insertIndex: 3
+      addedObject: {fileID: -4879855751170893607}
   m_SourcePrefab: {fileID: 100100000, guid: 9a6ef7fcec3e2954e87bf60fd76a6b0e, type: 3}
+--- !u!1 &4671329827270017545 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8085813725053039960, guid: 9a6ef7fcec3e2954e87bf60fd76a6b0e, type: 3}
+  m_PrefabInstance: {fileID: 3523346547475380049}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &-4879855751170893607
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4671329827270017545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43e99d07386e60e4b85bd051f7e8037b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_speed: 4

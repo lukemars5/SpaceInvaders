@@ -14,7 +14,7 @@ public class Projectile : MonoBehaviour
         if (gameObject.CompareTag("PlayerProjectile"))
         {
             m_firedWeapon = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>().CurrentWeapon;
-            m_direction = Vector3.up;
+            m_direction = transform.up;
         }
         else
         {

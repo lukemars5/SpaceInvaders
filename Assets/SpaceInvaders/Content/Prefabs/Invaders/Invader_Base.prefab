@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 5623464019722340345}
   - component: {fileID: 2259187632482924454}
   - component: {fileID: 6912128056777126931}
-  - component: {fileID: -7329155562829495429}
   - component: {fileID: 2172734952473028896}
   m_Layer: 0
   m_Name: Invader_Base
@@ -132,24 +131,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &-7329155562829495429
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8085813725053039960}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9ba30e2f946a0ba49b058cbe2bdc53bb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_projectiles:
-  - {fileID: 791866958179328457, guid: 0df0924fd17edb44e956d056267900c7, type: 3}
-  - {fileID: 791866958179328457, guid: 4530f8ef223ed074d95fff91dec361c3, type: 3}
-  - {fileID: 791866958179328457, guid: 5dfc2f4c64638c44f875dff7991d68b2, type: 3}
-  m_animationSpeed: 0.5
-  m_sprites: []
 --- !u!114 &2172734952473028896
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162,4 +143,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a85359d8f5d1894bad1eea742a0f36d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_maxHealth: 100
+  m_maxHealth: 50

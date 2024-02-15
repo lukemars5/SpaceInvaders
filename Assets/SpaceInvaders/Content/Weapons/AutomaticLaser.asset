@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_name: Automatic Laser
   m_damage: 8.75
+  m_damageRadius: 0
   m_fireRate: 800
   m_projectilesPerShot: 1
-  m_spread: 7.5
+  m_spread: 7
   m_projectile: {fileID: 791866958179328457, guid: 81bfb2e3ff56ccc458048991f99d0642, type: 3}
   fireMode: 1

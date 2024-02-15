@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class EnemyManager : MonoBehaviour
 {
-    private float m_speed = 4f;
+    [SerializeField] private float m_speed;
 
     public int EnemyCount { get; private set; }
     private const int k_rows = 6;
@@ -33,9 +33,13 @@ public class EnemyManager : MonoBehaviour
                 Vector2 position = rowPosition;
                 position.x += column * k_spawnSpacing;
                 enemy.transform.localPosition = position;
-
-                EnemyCount++;
             }
+        }
+
+        object[] enemies = FindObjectsOfType(typeof(Enemy));
+        for (int i = 0; i < enemies.Length; i++)
+        {
+            EnemyCount++;
         }
     }
 
@@ -81,5 +85,6 @@ public class EnemyManager : MonoBehaviour
     public void RemoveEnemy()
     {
         EnemyCount--;
+        Debug.Log(EnemyCount);
     }
 }

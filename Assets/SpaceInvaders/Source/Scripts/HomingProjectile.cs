@@ -27,14 +27,7 @@ public class HomingProjectile : Projectile
     {
         m_speed = k_baseSpeed;
 
-        if (gameObject.CompareTag("PlayerProjectile")/* && m_enemyManager.EnemyCount > 0*/)
-        {
-            m_target = FindClosestEnemy(GameObject.FindGameObjectsWithTag("Enemy").Select(enemy => enemy.transform).ToArray());
-        }
-        else if (gameObject.CompareTag("EnemyProjectile") && m_gameManager.Player != null)
-        {
-            m_target = GameObject.FindGameObjectWithTag("Player").transform;
-        }
+        SelectTarget();
 
         Destroy(gameObject, k_fuseTimer);
     }
@@ -51,8 +44,28 @@ public class HomingProjectile : Projectile
         }
     }
 
+    private void SelectTarget()
+    {
+        m_target = null;
+
+        if (gameObject.CompareTag("PlayerProjectile") && m_enemyManager.EnemyCount > 0)
+        {
+            m_target = FindClosestEnemy(GameObject.FindGameObjectsWithTag("Enemy").Select(enemy => enemy.transform).ToArray());
+            return;
+        }
+        else if (gameObject.CompareTag("EnemyProjectile") && m_gameManager.Player != null)
+        {
+            m_target = GameObject.FindGameObjectWithTag("Player").transform;
+            return;
+        }
+
+        m_speed = k_noTargetSpeed;
+    }
+
     private void RotateToTarget()
     {
+        SelectTarget();
+
         if (m_target != null)
         {
             Vector3 direction = m_target.position - transform.position;
@@ -60,8 +73,6 @@ public class HomingProjectile : Projectile
 
             float rotateAmount = Vector3.Cross(transform.up, direction).z;
             Mathf.Clamp(rotateAmount, -0.75f, 0.75f);
-
-            Debug.Log(rotateAmount);
 
             float blend = Mathf.Pow(0.5f, m_lerpSpeed * Time.deltaTime);
             if (rotateAmount > 0.25f || rotateAmount < -0.25f)
@@ -74,14 +85,6 @@ public class HomingProjectile : Projectile
             }
 
             transform.Rotate(Vector3.forward * rotateAmount * m_rotateSpeed * Time.deltaTime);
-        }
-        else if (m_target == null && gameObject.CompareTag("PlayerProjectile") && m_enemyManager.EnemyCount > 0)
-        {
-            m_target = FindClosestEnemy(GameObject.FindGameObjectsWithTag("Enemy").Select(enemy => enemy.transform).ToArray());
-        }
-        else
-        {
-            m_speed = k_noTargetSpeed;
         }
     }
 
