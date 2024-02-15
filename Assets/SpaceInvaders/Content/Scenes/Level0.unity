@@ -508,6 +508,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 100f305744710a344a9aa3bf0e217c06, type: 2}
   - {fileID: 11400000, guid: fea02e59488b80d4cb3da9a4ad45545d, type: 2}
   - {fileID: 11400000, guid: 807f74de8a9861643ac3edbb9fcfe55a, type: 2}
+  - {fileID: 11400000, guid: ab57ba353a89c2e478007ccff71d0f53, type: 2}
   m_fire: 32
 --- !u!212 &874251457
 SpriteRenderer:

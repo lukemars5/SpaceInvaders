@@ -90,6 +90,10 @@ public class Player : MonoBehaviour
         {
             CurrentWeapon = m_weapons[4];
         }
+        else if (Input.GetKeyDown(KeyCode.Alpha9))
+        {
+            CurrentWeapon = m_weapons[5];
+        }
     }
 
     void OnDestroy()

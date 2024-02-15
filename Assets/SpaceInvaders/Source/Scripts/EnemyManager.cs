@@ -85,6 +85,5 @@ public class EnemyManager : MonoBehaviour
     public void RemoveEnemy()
     {
         EnemyCount--;
-        Debug.Log(EnemyCount);
     }
 }
