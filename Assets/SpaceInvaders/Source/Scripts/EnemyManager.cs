@@ -4,12 +4,14 @@ using UnityEngine;
 
 public class EnemyManager : MonoBehaviour
 {
-    private float m_speed = 1f;
+    private float m_speed = 4f;
 
     public int EnemyCount { get; private set; }
     private const int k_rows = 6;
     private const int k_columns = 15;
     [SerializeField] private Enemy[] enemyPrefabs;
+
+    [SerializeField] private GameObject[] m_projectiles;
 
     private Vector3 m_direction = Vector3.right;
 
@@ -54,12 +56,20 @@ public class EnemyManager : MonoBehaviour
             if (m_direction == Vector3.right && enemy.position.x >= rightEdge - 1)
             {
                 AdvanceRow();
+                enemy.GetComponent<Enemy>().Attack(SelectRandomWeapon());
             }
             else if (m_direction == Vector3.left && enemy.position.x <= leftEdge + 1)
             {
                 AdvanceRow();
+                enemy.GetComponent<Enemy>().Attack(SelectRandomWeapon());
             }
+
         }
+    }
+
+    private GameObject SelectRandomWeapon()
+    {
+        return m_projectiles[Random.Range(0, m_projectiles.Length)];
     }
 
     private void AdvanceRow()

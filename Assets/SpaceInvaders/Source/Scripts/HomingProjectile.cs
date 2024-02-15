@@ -27,7 +27,7 @@ public class HomingProjectile : Projectile
     {
         m_speed = k_baseSpeed;
 
-        if (gameObject.CompareTag("PlayerProjectile") && m_enemyManager.EnemyCount > 0)
+        if (gameObject.CompareTag("PlayerProjectile")/* && m_enemyManager.EnemyCount > 0*/)
         {
             m_target = FindClosestEnemy(GameObject.FindGameObjectsWithTag("Enemy").Select(enemy => enemy.transform).ToArray());
         }
@@ -43,7 +43,12 @@ public class HomingProjectile : Projectile
     {
         RotateToTarget();
 
-        base.Update();
+        transform.position += transform.up * m_speed * Time.deltaTime;
+
+        if (CheckIsOnScreen())
+        {
+            Destroy(gameObject);
+        }
     }
 
     private void RotateToTarget()
@@ -55,6 +60,8 @@ public class HomingProjectile : Projectile
 
             float rotateAmount = Vector3.Cross(transform.up, direction).z;
             Mathf.Clamp(rotateAmount, -0.75f, 0.75f);
+
+            Debug.Log(rotateAmount);
 
             float blend = Mathf.Pow(0.5f, m_lerpSpeed * Time.deltaTime);
             if (rotateAmount > 0.25f || rotateAmount < -0.25f)

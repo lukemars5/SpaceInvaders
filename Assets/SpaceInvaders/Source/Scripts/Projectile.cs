@@ -5,6 +5,8 @@ public class Projectile : MonoBehaviour
 {
     public float m_speed;
 
+    protected Vector3 m_direction;
+
     private Weapon m_firedWeapon;
 
     protected virtual void Awake()
@@ -12,16 +14,18 @@ public class Projectile : MonoBehaviour
         if (gameObject.CompareTag("PlayerProjectile"))
         {
             m_firedWeapon = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>().CurrentWeapon;
+            m_direction = Vector3.up;
         }
         else
         {
             m_firedWeapon = null;
+            m_direction = Vector3.down;
         }
     }
 
     protected virtual void Update()
     {
-        transform.position += transform.up * m_speed * Time.deltaTime;
+        transform.position += m_direction * m_speed * Time.deltaTime;
 
         if (CheckIsOnScreen())
         {
@@ -29,7 +33,7 @@ public class Projectile : MonoBehaviour
         }
     }
 
-    private bool CheckIsOnScreen()
+    protected bool CheckIsOnScreen()
     {
         Vector2 position = Camera.main.WorldToScreenPoint(transform.position);
 

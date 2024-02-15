@@ -251,6 +251,10 @@ MonoBehaviour:
   - {fileID: 7038111426775536650, guid: 5883b688bc0fd5d4aaa2aa3a0f898b54, type: 3}
   - {fileID: 5164170441926417140, guid: 02ba9e2d1ac66b04abc1cdb413e70c68, type: 3}
   - {fileID: 5164170441926417140, guid: 02ba9e2d1ac66b04abc1cdb413e70c68, type: 3}
+  m_projectiles:
+  - {fileID: 791866958179328457, guid: 0df0924fd17edb44e956d056267900c7, type: 3}
+  - {fileID: 791866958179328457, guid: 4530f8ef223ed074d95fff91dec361c3, type: 3}
+  - {fileID: 791866958179328457, guid: 5dfc2f4c64638c44f875dff7991d68b2, type: 3}
 --- !u!4 &537728405
 Transform:
   m_ObjectHideFlags: 0
@@ -395,7 +399,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 711622703}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.6315475, y: 4.261328, z: -10.251406}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -431,7 +435,7 @@ BoxCollider2D:
   m_GameObject: {fileID: 874251450}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 13e2f369c5e40ed4ca9d106c2a7e7118, type: 2}
+  m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0

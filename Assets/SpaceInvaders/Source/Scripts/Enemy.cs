@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
+    [Header("Animation")]
     private int m_currentSprite = 0;
     [SerializeField] private float m_animationSpeed = 1.5f;
     [SerializeField] private Sprite[] m_sprites;
@@ -26,6 +27,11 @@ public class Enemy : MonoBehaviour
     {
         m_currentSprite = (m_currentSprite + 1) % m_sprites.Length;
         m_spriteRenderer.sprite = m_sprites[m_currentSprite];
+    }
+
+    public void Attack(GameObject weapon)
+    {
+        Instantiate(weapon, gameObject.transform.position, Quaternion.identity);
     }
 
     private void OnDestroy()

@@ -144,6 +144,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ba30e2f946a0ba49b058cbe2bdc53bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_projectiles:
+  - {fileID: 791866958179328457, guid: 0df0924fd17edb44e956d056267900c7, type: 3}
+  - {fileID: 791866958179328457, guid: 4530f8ef223ed074d95fff91dec361c3, type: 3}
+  - {fileID: 791866958179328457, guid: 5dfc2f4c64638c44f875dff7991d68b2, type: 3}
   m_animationSpeed: 0.5
   m_sprites: []
 --- !u!114 &2172734952473028896
