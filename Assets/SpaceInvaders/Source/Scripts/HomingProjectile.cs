@@ -15,10 +15,12 @@ public class HomingProjectile : Projectile
     private EnemyManager m_enemyManager;
     private GameManager m_gameManager;
 
-    private void Awake()
+    protected override void Awake()
     {
         m_enemyManager = FindObjectOfType<EnemyManager>();
         m_gameManager = FindObjectOfType<GameManager>();
+
+        base.Awake();
     }
 
     private void Start()
@@ -37,7 +39,7 @@ public class HomingProjectile : Projectile
         Destroy(gameObject, k_fuseTimer);
     }
 
-    public override void Update()
+    protected override void Update()
     {
         RotateToTarget();
 

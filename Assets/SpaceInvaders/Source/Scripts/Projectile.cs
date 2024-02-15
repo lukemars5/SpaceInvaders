@@ -7,7 +7,7 @@ public class Projectile : MonoBehaviour
 
     private Weapon m_firedWeapon;
 
-    private void Awake()
+    protected virtual void Awake()
     {
         if (gameObject.CompareTag("PlayerProjectile"))
         {
@@ -19,7 +19,7 @@ public class Projectile : MonoBehaviour
         }
     }
 
-    public virtual void Update()
+    protected virtual void Update()
     {
         transform.position += transform.up * m_speed * Time.deltaTime;
 
