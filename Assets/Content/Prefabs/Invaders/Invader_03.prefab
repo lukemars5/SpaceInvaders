@@ -24,6 +24,14 @@ PrefabInstance:
       propertyPath: m_maxHealth
       value: 50
       objectReference: {fileID: 0}
+    - target: {fileID: 2172734952473028896, guid: 9a6ef7fcec3e2954e87bf60fd76a6b0e, type: 3}
+      propertyPath: m_explosionScale
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2172734952473028896, guid: 9a6ef7fcec3e2954e87bf60fd76a6b0e, type: 3}
+      propertyPath: m_explosionPrefab
+      value: 
+      objectReference: {fileID: 5027535958790119263, guid: 0741956273a0ab6438bcdf3d3bf4db9f, type: 3}
     - target: {fileID: 2259187632482924454, guid: 9a6ef7fcec3e2954e87bf60fd76a6b0e, type: 3}
       propertyPath: m_Size.x
       value: 1.5
@@ -121,7 +129,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46a853c99351110449f809e0c1b97591, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_speed: 2
   m_sprites:
   - {fileID: 21300000, guid: 5f9244f22ae6f7044b4cb86f21d7cc16, type: 3}
   - {fileID: 21300000, guid: ef19a388ca7a42b4e8916415b640ddd9, type: 3}

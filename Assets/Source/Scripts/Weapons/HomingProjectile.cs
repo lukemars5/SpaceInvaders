@@ -8,8 +8,9 @@ public class HomingProjectile : Projectile
     private const int k_slowSpeed = 5;
     private const int k_fuseTimer = 10;
 
-    private float m_lerpSpeed = 5;
+    [Header("Homing Attributes")]
     [SerializeField] private float m_rotateSpeed;
+    private float m_lerpSpeed = 5;
 
     private Transform m_target;
     private EnemyManager m_enemyManager;
@@ -29,7 +30,9 @@ public class HomingProjectile : Projectile
 
         SelectTarget();
 
+        // Missile will explode after its fuse expires
         Destroy(gameObject, k_fuseTimer);
+        Invoke(nameof(Destroy), k_fuseTimer);
     }
 
     protected override void Update()
@@ -38,8 +41,13 @@ public class HomingProjectile : Projectile
 
         transform.position += transform.up * m_speed * Time.deltaTime;
 
-        if (CheckIsOnScreen())
+        if (IsOffScreen())
         {
+            if (m_owner == ProjectileOwner.Player)
+            {
+                Explode();
+            }
+
             Destroy(gameObject);
         }
     }
@@ -48,12 +56,12 @@ public class HomingProjectile : Projectile
     {
         m_target = null;
 
-        if (gameObject.CompareTag("PlayerProjectile") && m_enemyManager.EnemyCount > 0)
+        if (m_owner == ProjectileOwner.Player && m_enemyManager.EnemyCount > 0)
         {
             m_target = FindClosestEnemy(GameObject.FindGameObjectsWithTag("Enemy").Select(enemy => enemy.transform).ToArray());
             return;
         }
-        else if (gameObject.CompareTag("EnemyProjectile") && m_gameManager.Player != null)
+        else if (m_owner == ProjectileOwner.Enemy && m_gameManager.Player != null)
         {
             m_target = GameObject.FindGameObjectWithTag("Player").transform;
             return;

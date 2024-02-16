@@ -17,22 +17,28 @@ public class EnemyManager : MonoBehaviour
 
     private const float k_spawnSpacing = 2f;
 
+    [Header("Debug")]
+    public bool m_isSpawningEnabled = true;
+
     void Start()
     {
-        float m_width = k_spawnSpacing * k_columns - 1;
-        float m_height = k_spawnSpacing * k_rows - 1;
-        Vector2 center = new Vector2(-m_width / 2, -m_height / 2);
-
-        for (int row = 0; row < k_rows; row++)
+        if (m_isSpawningEnabled)
         {
-            Vector2 rowPosition = new Vector2(center.x, center.y + row * k_spawnSpacing);
+            float m_width = k_spawnSpacing * k_columns - 1;
+            float m_height = k_spawnSpacing * k_rows - 1;
+            Vector2 center = new Vector2(-m_width / 2, -m_height / 2);
 
-            for (int column = 0; column < k_columns; column++)
+            for (int row = 0; row < k_rows; row++)
             {
-                Enemy enemy = Instantiate(enemyPrefabs[row], transform);
-                Vector2 position = rowPosition;
-                position.x += column * k_spawnSpacing;
-                enemy.transform.localPosition = position;
+                Vector2 rowPosition = new Vector2(center.x, center.y + row * k_spawnSpacing);
+
+                for (int column = 0; column < k_columns; column++)
+                {
+                    Enemy enemy = Instantiate(enemyPrefabs[row], transform);
+                    Vector2 position = rowPosition;
+                    position.x += column * k_spawnSpacing;
+                    enemy.transform.localPosition = position;
+                }
             }
         }
 

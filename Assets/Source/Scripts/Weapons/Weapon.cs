@@ -16,6 +16,9 @@ public class Weapon : ScriptableObject
     [SerializeField] private float m_projectilesPerShot;
     [SerializeField] private float m_spread;
 
+    public bool IsExplosive { get; private set; }
+    [SerializeField] private bool m_isExplosive;
+
     [SerializeField] private GameObject m_projectile;
 
     public FireMode fireMode;
@@ -31,6 +34,7 @@ public class Weapon : ScriptableObject
         Damage = m_damage / m_projectilesPerShot;
         DamageRadius = m_damageRadius;
         FireRate = 60 / m_fireRate;
+        IsExplosive = m_isExplosive;
     }
 
     public void Fire(Vector3 spawnPosition)

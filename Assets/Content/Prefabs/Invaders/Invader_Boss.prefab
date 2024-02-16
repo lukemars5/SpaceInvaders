@@ -28,6 +28,10 @@ PrefabInstance:
       propertyPath: m_maxHealth
       value: 350
       objectReference: {fileID: 0}
+    - target: {fileID: 2172734952473028896, guid: 9a6ef7fcec3e2954e87bf60fd76a6b0e, type: 3}
+      propertyPath: m_explosionPrefab
+      value: 
+      objectReference: {fileID: 4810291892548058926, guid: c80eb12acef837e4fa8ef7ff5ad85821, type: 3}
     - target: {fileID: 2259187632482924454, guid: 9a6ef7fcec3e2954e87bf60fd76a6b0e, type: 3}
       propertyPath: m_Size.x
       value: 2
