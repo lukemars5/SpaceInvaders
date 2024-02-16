@@ -57,7 +57,7 @@ public class Projectile : MonoBehaviour
     {
         Vector2 position = Camera.main.WorldToScreenPoint(transform.position);
 
-        if (position.y <= 0 || position.y >= Screen.height)
+        if (position.y <= -125 || position.y >= Screen.height * 1.25f)
         {
             return true;
         }
