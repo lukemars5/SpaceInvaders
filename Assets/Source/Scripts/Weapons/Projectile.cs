@@ -11,7 +11,6 @@ public class Projectile : MonoBehaviour
 
     protected ProjectileOwner m_owner;
 
-
     [Header("Explosion")][Tooltip("Only used for explosive weapons")]
     [SerializeField] private GameObject m_explosionPrefab;
     [SerializeField] private float m_explosionScale = 1;

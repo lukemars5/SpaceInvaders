@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyManager : MonoBehaviour
@@ -24,9 +22,9 @@ public class EnemyManager : MonoBehaviour
     {
         if (m_isSpawningEnabled)
         {
-            float m_width = k_spawnSpacing * k_columns - 1;
-            float m_height = k_spawnSpacing * k_rows - 1;
-            Vector2 center = new Vector2(-m_width / 2, -m_height / 2);
+            float width = k_spawnSpacing * k_columns - 1;
+            float height = k_spawnSpacing * k_rows - 1;
+            Vector2 center = new Vector2(-width / 2, -height / 2);
 
             for (int row = 0; row < k_rows; row++)
             {
