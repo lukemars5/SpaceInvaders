@@ -172,3 +172,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_speed: 20
+  m_explosionPrefab: {fileID: 0}
+  m_explosionScale: 0

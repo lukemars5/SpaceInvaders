@@ -244,18 +244,51 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 253ea8af4e51a9546aa6bc778025a37c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_speed: 2
-  enemyPrefabs:
-  - {fileID: -3675232930016875007, guid: 02ba9e2d1ac66b04abc1cdb413e70c68, type: 3}
-  - {fileID: -3675232930016875007, guid: 02ba9e2d1ac66b04abc1cdb413e70c68, type: 3}
-  - {fileID: -813564997652291749, guid: 5883b688bc0fd5d4aaa2aa3a0f898b54, type: 3}
-  - {fileID: -813564997652291749, guid: 5883b688bc0fd5d4aaa2aa3a0f898b54, type: 3}
+  m_missileAttackRate: 2
+  m_enemyPrefabs:
   - {fileID: -4813090979669363799, guid: 569f1935973e86143a8b90ad09ab521a, type: 3}
   - {fileID: -4813090979669363799, guid: 569f1935973e86143a8b90ad09ab521a, type: 3}
+  - {fileID: -813564997652291749, guid: 5883b688bc0fd5d4aaa2aa3a0f898b54, type: 3}
+  - {fileID: -813564997652291749, guid: 5883b688bc0fd5d4aaa2aa3a0f898b54, type: 3}
+  - {fileID: -3675232930016875007, guid: 02ba9e2d1ac66b04abc1cdb413e70c68, type: 3}
+  - {fileID: -3675232930016875007, guid: 02ba9e2d1ac66b04abc1cdb413e70c68, type: 3}
   m_projectiles:
   - {fileID: 791866958179328457, guid: 0df0924fd17edb44e956d056267900c7, type: 3}
   - {fileID: 791866958179328457, guid: 4530f8ef223ed074d95fff91dec361c3, type: 3}
   - {fileID: 791866958179328457, guid: 5dfc2f4c64638c44f875dff7991d68b2, type: 3}
+  m_speed:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 2
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.75
+      value: 3.5
+      inSlope: 5.5538125
+      outSlope: 5.5538125
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 6
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   m_isSpawningEnabled: 1
 --- !u!4 &537728405
 Transform:

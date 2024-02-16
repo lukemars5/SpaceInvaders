@@ -2,18 +2,21 @@ using UnityEngine;
 
 public class EnemyManager : MonoBehaviour
 {
-    [SerializeField] private float m_speed;
-
     public int EnemyCount { get; private set; }
+    private int m_amountKilled = 0;
+    private int m_baseEnemyAmount;
     private const int k_rows = 6;
     private const int k_columns = 15;
-    [SerializeField] private Enemy[] enemyPrefabs;
 
+    [SerializeField] private float m_missileAttackRate = 1f;
+    private float m_percentKilled = 0;
+    private const float k_spawnSpacing = 2f;
+
+    [SerializeField] private Enemy[] m_enemyPrefabs;
     [SerializeField] private GameObject[] m_projectiles;
+    [SerializeField] private AnimationCurve m_speed;
 
     private Vector3 m_direction = Vector3.right;
-
-    private const float k_spawnSpacing = 2f;
 
     [Header("Debug")]
     public bool m_isSpawningEnabled = true;
@@ -32,7 +35,7 @@ public class EnemyManager : MonoBehaviour
 
                 for (int column = 0; column < k_columns; column++)
                 {
-                    Enemy enemy = Instantiate(enemyPrefabs[row], transform);
+                    Enemy enemy = Instantiate(m_enemyPrefabs[row], transform);
                     Vector2 position = rowPosition;
                     position.x += column * k_spawnSpacing;
                     enemy.transform.localPosition = position;
@@ -45,6 +48,10 @@ public class EnemyManager : MonoBehaviour
         {
             EnemyCount++;
         }
+
+        m_baseEnemyAmount = EnemyCount;
+
+        Invoke(nameof(TriggerAttack), m_missileAttackRate);
     }
 
     private void Update()
@@ -52,7 +59,7 @@ public class EnemyManager : MonoBehaviour
         float leftEdge = Camera.main.ViewportToWorldPoint(Vector2.zero).x;
         float rightEdge = Camera.main.ViewportToWorldPoint(Vector2.right).x;
 
-        transform.position += m_direction * m_speed * Time.deltaTime;
+        transform.position += m_direction * m_speed.Evaluate(m_percentKilled) * Time.deltaTime;
 
         foreach (Transform enemy in transform)
         {
@@ -64,14 +71,30 @@ public class EnemyManager : MonoBehaviour
             if (m_direction == Vector3.right && enemy.position.x >= rightEdge - 1)
             {
                 AdvanceRow();
-                enemy.GetComponent<Enemy>().Attack(SelectRandomWeapon());
             }
             else if (m_direction == Vector3.left && enemy.position.x <= leftEdge + 1)
             {
                 AdvanceRow();
-                enemy.GetComponent<Enemy>().Attack(SelectRandomWeapon());
+            }
+        }
+    }
+
+    private void TriggerAttack()
+    {
+        Invoke(nameof(TriggerAttack), (1 - m_percentKilled) * 2.5f);
+
+        foreach (Transform enemy in transform)
+        {
+            if (!enemy.gameObject.activeInHierarchy)
+            {
+                continue;
             }
 
+            if (Random.value < (1f / EnemyCount))
+            {
+                enemy.GetComponent<Enemy>().Attack(SelectRandomWeapon());
+                break;
+            }
         }
     }
 
@@ -89,5 +112,8 @@ public class EnemyManager : MonoBehaviour
     public void RemoveEnemy()
     {
         EnemyCount--;
+        m_amountKilled++;
+
+        m_percentKilled = (float)m_amountKilled / m_baseEnemyAmount;
     }
 }
