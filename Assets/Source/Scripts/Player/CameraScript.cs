@@ -1,62 +1,51 @@
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class CameraScript : MonoBehaviour
 {
-    private float m_cameraZoomSensitivity = 3f;
-    private float m_cameraZoomResetSpeed = 120f;
+    private float m_defaultZoom;
 
-    public bool m_isZooming;
+    private bool m_isFocused;
 
-    private Vector2 m_cameraZoomLimit = new Vector2(15f, 1000f);
+    private readonly Vector3 m_offset = new Vector3(0, 0, -10f);
+    private Vector3 m_defaultPosition;
 
     private Camera m_camera;
-    private PlayerFreeroam m_player;
 
     void Start()
     {
         m_camera = Camera.main;
-        m_player = FindObjectOfType<PlayerFreeroam>();
+        m_defaultZoom = m_camera.orthographicSize;
+        m_defaultPosition = m_camera.transform.position;
     }
 
     void Update()
     {
         HandleInput();
-
-        transform.position = m_player.transform.position;
-        transform.position += Vector3.back * 10;
     }
 
     private void HandleInput()
     {
-        if (Input.mouseScrollDelta != Vector2.zero)
+        if (Input.GetMouseButtonDown(0) && !m_isFocused)
         {
-            m_camera.orthographicSize -= Input.mouseScrollDelta.y * m_cameraZoomSensitivity;
-            m_camera.orthographicSize = Mathf.Clamp(m_camera.orthographicSize, m_cameraZoomLimit.x, m_cameraZoomLimit.y);
+            RaycastHit2D hit = Physics2D.Raycast(Camera.main.ScreenToWorldPoint(Input.mousePosition), Vector2.zero);
+
+            if (hit.collider != null && hit.collider.CompareTag("CelestialBody"))
+            {
+                m_camera.orthographicSize = hit.transform.lossyScale.x;
+                m_camera.transform.position = hit.transform.position + m_offset;
+                m_isFocused = true;
+            }
+            else
+            {
+                Debug.Log("No celestial body found");
+            }
         }
 
-        if (Input.GetKeyDown(KeyCode.F) && !m_isZooming)
+        if (Input.GetKeyDown(KeyCode.Escape) && m_isFocused)
         {
-            m_isZooming = true;
-        }
-        if (m_isZooming)
-        {
-            ResetCameraZoom();
-        }
-    }
-
-    private void ResetCameraZoom()
-    {
-        if (m_camera.orthographicSize > m_cameraZoomLimit.x)
-        {
-            m_camera.orthographicSize -= m_cameraZoomResetSpeed * Time.deltaTime;
-        }
-        else
-        {
-            m_isZooming = false;
-            m_camera.orthographicSize = m_cameraZoomLimit.x;
+            m_camera.orthographicSize = m_defaultZoom;
+            m_camera.transform.position = m_defaultPosition;
+            m_isFocused = false;
         }
     }
 }
