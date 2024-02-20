@@ -22,11 +22,6 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    private void OnLevelWasLoaded(int level)
-    {
-        UpdateGameMode(level);
-    }
-
     public void UpdateGameMode(int gameModeIndex)
     {
         if (gameModeIndex == 0)
