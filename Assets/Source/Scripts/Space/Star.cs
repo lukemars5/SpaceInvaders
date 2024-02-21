@@ -5,37 +5,32 @@ public class Star : MonoBehaviour
 {
     public int PlanetCount { get; private set; }
 
-    void Start()
+    private Transform[] m_planets;
+
+    void Awake()
     {
-        foreach (Transform child in transform)
+        m_planets = new Transform[transform.childCount];
+
+        for (int i = 0; i < m_planets.Length; i++)
         {
-            PlanetCount++;
+            m_planets[i] = transform.GetChild(i);
+            m_planets[i].gameObject.SetActive(false);
         }
-    }
-
-    void Update()
-    {
-        
-    }
-
-    private void OnMouseOver()
-    {
-        
     }
 
     public void ShowPlanets()
     {
-        foreach (Transform child in transform)
+        for (int i = 0; i < m_planets.Length; i++)
         {
-            child.gameObject.SetActive(true);
+            m_planets[i].gameObject.SetActive(true);
         }
     }
 
     public void HidePlanets()
     {
-        foreach (Transform child in transform)
+        for (int i = 0; i < m_planets.Length; i++)
         {
-            child.gameObject.SetActive(false);
+            m_planets[i].gameObject.SetActive(false);
         }
     }
 }

@@ -51,7 +51,6 @@ public class CameraScript : MonoBehaviour
             else if (hit.collider != null && m_focusMode == FocusMode.WORLD && hit.collider.CompareTag("Star"))
             {
                 ZoomToBody(hit.collider.gameObject, true);
-
             }
         }
 
