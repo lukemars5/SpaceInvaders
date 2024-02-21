@@ -1,5 +1,5 @@
-using Unity.Burst.CompilerServices;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class CameraScript : MonoBehaviour
 {
@@ -44,13 +44,17 @@ public class CameraScript : MonoBehaviour
         {
             RaycastHit2D hit = Physics2D.Raycast(Camera.main.ScreenToWorldPoint(Input.mousePosition), Vector2.zero);
 
-            if (hit.collider != null && m_focusMode == FocusMode.STAR && hit.collider.CompareTag("Planet"))
+            if (hit.collider != null && m_focusMode == FocusMode.WORLD && hit.collider.CompareTag("Star"))
+            {
+                ZoomToBody(hit.collider.gameObject, true);
+            }
+            else if (hit.collider != null && m_focusMode == FocusMode.STAR && hit.collider.CompareTag("Planet"))
             {
                 ZoomToBody(hit.collider.gameObject, false);
             }
-            else if (hit.collider != null && m_focusMode == FocusMode.WORLD && hit.collider.CompareTag("Star"))
+            else if (hit.collider != null && m_focusMode == FocusMode.PLANET && hit.collider.CompareTag("Planet"))
             {
-                ZoomToBody(hit.collider.gameObject, true);
+                SceneManager.LoadScene(1);
             }
         }
 
