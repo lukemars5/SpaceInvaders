@@ -8,6 +8,8 @@ TagManager:
   - Enemy
   - EnemyProjectile
   - CelestialBody
+  - Planet
+  - Star
   layers:
   - Default
   - TransparentFX

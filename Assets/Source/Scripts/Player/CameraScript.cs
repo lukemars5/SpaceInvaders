@@ -1,21 +1,36 @@
+using Unity.Burst.CompilerServices;
 using UnityEngine;
 
 public class CameraScript : MonoBehaviour
 {
     private float m_defaultZoom;
 
-    private bool m_isFocused;
+    private FocusMode m_focusMode;
 
     private readonly Vector3 m_offset = new Vector3(0, 0, -10f);
     private Vector3 m_defaultPosition;
 
     private Camera m_camera;
+    private Star[] m_stars;
+
+    public enum FocusMode
+    {
+        WORLD,
+        STAR,
+        PLANET
+    }
+
+    private void Awake()
+    {
+        m_stars = FindObjectsOfType<Star>();
+    }
 
     void Start()
     {
         m_camera = Camera.main;
         m_defaultZoom = m_camera.orthographicSize;
         m_defaultPosition = m_camera.transform.position;
+        m_focusMode = FocusMode.WORLD;
     }
 
     void Update()
@@ -25,27 +40,56 @@ public class CameraScript : MonoBehaviour
 
     private void HandleInput()
     {
-        if (Input.GetMouseButtonDown(0) && !m_isFocused)
+        if (Input.GetMouseButtonDown(0))
         {
             RaycastHit2D hit = Physics2D.Raycast(Camera.main.ScreenToWorldPoint(Input.mousePosition), Vector2.zero);
 
-            if (hit.collider != null && hit.collider.CompareTag("CelestialBody"))
+            if (hit.collider != null && m_focusMode == FocusMode.STAR && hit.collider.CompareTag("Planet"))
             {
-                m_camera.orthographicSize = hit.transform.lossyScale.x;
-                m_camera.transform.position = hit.transform.position + m_offset;
-                m_isFocused = true;
+                ZoomToBody(hit.collider.gameObject, false);
             }
-            else
+            else if (hit.collider != null && m_focusMode == FocusMode.WORLD && hit.collider.CompareTag("Star"))
             {
-                Debug.Log("No celestial body found");
+                ZoomToBody(hit.collider.gameObject, true);
+
             }
         }
 
-        if (Input.GetKeyDown(KeyCode.Escape) && m_isFocused)
+        if (Input.GetKeyDown(KeyCode.Escape))
         {
-            m_camera.orthographicSize = m_defaultZoom;
-            m_camera.transform.position = m_defaultPosition;
-            m_isFocused = false;
+            ResetCamera();
         }
+    }
+
+    private void ZoomToBody(GameObject body, bool isStar)
+    {
+        if (isStar)
+        {
+            m_camera.orthographicSize = body.transform.lossyScale.x * 3f;
+            m_camera.transform.position = body.transform.position + m_offset;
+
+            body.GetComponent<Star>().ShowPlanets();
+            m_focusMode = FocusMode.STAR;
+        }
+        else
+        {
+            m_camera.orthographicSize = body.transform.lossyScale.x;
+            m_camera.transform.position = body.transform.position + m_offset;
+
+            m_focusMode = FocusMode.PLANET;
+        }
+    }
+
+    public void ResetCamera()
+    {
+        m_camera.orthographicSize = m_defaultZoom;
+        m_camera.transform.position = m_defaultPosition;
+
+        for (int i = 0; i < m_stars.Length; i++)
+        {
+            m_stars[i].HidePlanets();
+        }
+
+        m_focusMode = FocusMode.WORLD;
     }
 }
