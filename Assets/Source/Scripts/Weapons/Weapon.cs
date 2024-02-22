@@ -3,20 +3,18 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Weapon", menuName = "Weapon")]
 public class Weapon : ScriptableObject
 {
-    [SerializeField] private string m_name;
-
     public float Damage { get; private set; }
     public float DamageRadius { get; private set; }
     public float FireRate { get; private set; }
+    public bool IsExplosive { get; private set; }
+
+    [SerializeField] private string m_name;
     [SerializeField] private float m_damage;
     [SerializeField] private float m_damageRadius;
+    [SerializeField] private int m_projectilesPerShot;
     [SerializeField] private float m_fireRate;
-    [SerializeField] private float m_projectilesPerShot;
     [SerializeField] private float m_spread;
-
-    public bool IsExplosive { get; private set; }
     [SerializeField] private bool m_isExplosive;
-
     [SerializeField] private GameObject m_projectile;
 
     public FireMode fireMode;

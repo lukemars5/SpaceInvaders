@@ -1,9 +1,12 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class GameManager : MonoBehaviour
 {
+    private int m_lives;
+
     public float DifficultyMultiplier { get; private set; }
 
     public GameObject Player { get; private set; }
@@ -34,8 +37,17 @@ public class GameManager : MonoBehaviour
         {
             case 0:
                 m_gameMode = GameMode.SPACEMAP;
+
                 DifficultyMultiplier = 1;
                 Player = null;
+
+                LoadPlayerStats();
+                UpdateUI();
+
+                if (m_lives <= 0)
+                {
+                    PlayerPrefs.DeleteAll();
+                }
                 break;
             case 1:
                 m_gameMode = GameMode.GAMEPLAY;
@@ -57,11 +69,14 @@ public class GameManager : MonoBehaviour
         if (didWin)
         {
             // Unlock new weapon or gain new life
+            m_lives++;
         }
         else
         {
-            // Decrease player lives
+            m_lives--;
         }
+
+        SavePlayerStats();
 
         StartCoroutine(LoadNewScene(0));
     }
@@ -71,5 +86,21 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(3f);
 
         SceneManager.LoadScene(level);
+    }
+
+    private void LoadPlayerStats()
+    {
+        m_lives = PlayerPrefs.GetInt("Lives", 1);
+    }
+
+    private void SavePlayerStats()
+    {
+        PlayerPrefs.SetInt("Lives", m_lives);
+    }
+
+    private void UpdateUI()
+    {
+        TMP_Text livesText = GameObject.Find("LivesText").GetComponent<TMP_Text>();
+        livesText.text = "Lives: " + m_lives;
     }
 }
