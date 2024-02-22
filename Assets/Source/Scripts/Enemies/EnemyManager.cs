@@ -8,13 +8,13 @@ public class EnemyManager : MonoBehaviour
     private const int k_rows = 6;
     private const int k_columns = 15;
 
-    [Range(0.01f, 1f)]
-    [Tooltip("Lower is harder")]
-    [SerializeField] private float m_difficultyMultiplier;
-    [SerializeField] private float m_missileAttackRate = 1f;
+    private float m_difficultyMultiplier;
     private float m_percentKilled = 0;
     private const float k_spawnSpacing = 2f;
 
+    private bool m_gameOverCalled = false;
+
+    private GameManager m_gameManager;
     [SerializeField] private Enemy[] m_enemyPrefabs;
     [SerializeField] private GameObject[] m_projectiles;
     [SerializeField] private AnimationCurve m_speed;
@@ -25,8 +25,15 @@ public class EnemyManager : MonoBehaviour
     [Header("Debug")]
     public bool m_isSpawningEnabled = true;
 
+    private void Awake()
+    {
+        m_gameManager = FindObjectOfType<GameManager>();
+    }
+
     void Start()
     {
+        m_difficultyMultiplier = m_gameManager.DifficultyMultiplier;
+
         if (m_isSpawningEnabled)
         {
             float width = k_spawnSpacing * k_columns - 1;
@@ -55,7 +62,7 @@ public class EnemyManager : MonoBehaviour
 
         m_baseEnemyAmount = EnemyCount;
 
-        Invoke(nameof(TriggerAttack), m_missileAttackRate);
+        Invoke(nameof(TriggerAttack), m_difficultyMultiplier);
     }
 
     private void Update()
@@ -80,6 +87,12 @@ public class EnemyManager : MonoBehaviour
             {
                 AdvanceRow();
             }
+        }
+
+        if (EnemyCount <= 0 && !m_gameOverCalled)
+        {
+            m_gameManager.GameOver(true);
+            m_gameOverCalled = true;
         }
     }
 

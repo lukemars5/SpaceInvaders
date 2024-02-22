@@ -1,40 +1,75 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
+    public float DifficultyMultiplier { get; private set; }
+
     public GameObject Player { get; private set; }
 
-    public GameMode m_gameMode;
+    private GameMode m_gameMode;
 
     public enum GameMode
     {
-        FREEROAM,
-        INVASION
+        SPACEMAP,
+        GAMEPLAY
     };
 
     void Start()
     {
-        Player = GameObject.FindGameObjectWithTag("Player");
-
         UpdateGameMode(SceneManager.GetActiveScene().buildIndex);
 
         DontDestroyOnLoad(gameObject);
     }
 
+    private void OnLevelWasLoaded(int level)
+    {
+        UpdateGameMode(level);
+    }
+
     public void UpdateGameMode(int gameModeIndex)
     {
-        if (gameModeIndex == 0)
+        switch (gameModeIndex)
         {
-            m_gameMode = GameMode.FREEROAM;
+            case 0:
+                m_gameMode = GameMode.SPACEMAP;
+                DifficultyMultiplier = 1;
+                Player = null;
+                break;
+            case 1:
+                m_gameMode = GameMode.GAMEPLAY;
+                Player = GameObject.FindGameObjectWithTag("Player");
+                break;
+            default:
+                Debug.Log("Error: invalid game mode index");
+                break;
         }
-        else if (gameModeIndex >= 1)
+    }
+
+    public void UpdateDifficultyMultiplier(float difficulty)
+    {
+        DifficultyMultiplier = difficulty;
+    }
+
+    public void GameOver(bool didWin)
+    {
+        if (didWin)
         {
-            m_gameMode = GameMode.INVASION;
+            // Unlock new weapon or gain new life
         }
         else
         {
-            Debug.Log("Error: Invalid game mode index");
+            // Decrease player lives
         }
+
+        StartCoroutine(LoadNewScene(0));
+    }
+
+    IEnumerator LoadNewScene(int level)
+    {
+        yield return new WaitForSeconds(3f);
+
+        SceneManager.LoadScene(level);
     }
 }
