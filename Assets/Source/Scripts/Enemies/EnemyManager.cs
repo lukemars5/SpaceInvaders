@@ -8,6 +8,9 @@ public class EnemyManager : MonoBehaviour
     private const int k_rows = 6;
     private const int k_columns = 15;
 
+    [Range(0.01f, 1f)]
+    [Tooltip("Lower is harder")]
+    [SerializeField] private float m_difficultyMultiplier;
     [SerializeField] private float m_missileAttackRate = 1f;
     private float m_percentKilled = 0;
     private const float k_spawnSpacing = 2f;
@@ -15,6 +18,7 @@ public class EnemyManager : MonoBehaviour
     [SerializeField] private Enemy[] m_enemyPrefabs;
     [SerializeField] private GameObject[] m_projectiles;
     [SerializeField] private AnimationCurve m_speed;
+    [SerializeField] private AnimationCurve m_firingDelay;
 
     private Vector3 m_direction = Vector3.right;
 
@@ -81,7 +85,7 @@ public class EnemyManager : MonoBehaviour
 
     private void TriggerAttack()
     {
-        Invoke(nameof(TriggerAttack), (1 - m_percentKilled) * 2.5f);
+        Invoke(nameof(TriggerAttack), m_firingDelay.Evaluate(m_percentKilled) * m_difficultyMultiplier);
 
         foreach (Transform enemy in transform)
         {
