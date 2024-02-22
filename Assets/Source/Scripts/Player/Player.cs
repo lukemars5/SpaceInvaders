@@ -25,9 +25,13 @@ public class Player : MonoBehaviour
     void Awake()
     {
         m_muzzle = transform.Find("MuzzlePosition");
-        CurrentWeapon = m_weapons[0];
         m_healthComponent = GetComponent<HealthComponent>();
         m_gameManager = FindObjectOfType<GameManager>();
+    }
+
+    private void Start()
+    {
+        CurrentWeapon = m_gameManager.m_unlockedWeaponsKey[0];
     }
 
     void Update()
@@ -87,29 +91,29 @@ public class Player : MonoBehaviour
 
     void SwitchWeapon()
     {
-        if (Input.GetKeyDown(KeyCode.Alpha1))
+        if (m_gameManager.m_unlockedWeaponsValue[0] && Input.GetKeyDown(KeyCode.Alpha1))
         {
-            CurrentWeapon = m_weapons[0];
+            CurrentWeapon = m_gameManager.m_unlockedWeaponsKey[0];
         }
-        else if (Input.GetKeyDown(KeyCode.Alpha2))
+        else if (m_gameManager.m_unlockedWeaponsValue[1] && Input.GetKeyDown(KeyCode.Alpha2))
         {
-            CurrentWeapon = m_weapons[1];
+            CurrentWeapon = m_gameManager.m_unlockedWeaponsKey[1];
         }
-        else if (Input.GetKeyDown(KeyCode.Alpha3))
+        else if (m_gameManager.m_unlockedWeaponsValue[2] && Input.GetKeyDown(KeyCode.Alpha3))
         {
-            CurrentWeapon = m_weapons[2];
+            CurrentWeapon = m_gameManager.m_unlockedWeaponsKey[2];
         }
-        else if (Input.GetKeyDown(KeyCode.Alpha4))
+        else if (m_gameManager.m_unlockedWeaponsValue[2] && Input.GetKeyDown(KeyCode.Alpha4))
         {
-            CurrentWeapon = m_weapons[3];
+            CurrentWeapon = m_gameManager.m_unlockedWeaponsKey[3];
         }
-        else if (Input.GetKeyDown(KeyCode.Alpha5))
+        else if (m_gameManager.m_unlockedWeaponsValue[4] && Input.GetKeyDown(KeyCode.Alpha5))
         {
-            CurrentWeapon = m_weapons[4];
+            CurrentWeapon = m_gameManager.m_unlockedWeaponsKey[4];
         }
-        else if (Input.GetKeyDown(KeyCode.Alpha9))
+        else if (m_gameManager.m_unlockedWeaponsValue[5] && Input.GetKeyDown(KeyCode.Alpha9))
         {
-            CurrentWeapon = m_weapons[5];
+            CurrentWeapon = m_gameManager.m_unlockedWeaponsKey[5];
         }
     }
 }
