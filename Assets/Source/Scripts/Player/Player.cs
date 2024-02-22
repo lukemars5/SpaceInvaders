@@ -12,12 +12,22 @@ public class Player : MonoBehaviour
     public Weapon CurrentWeapon { get; private set; }
     [SerializeField] private Weapon[] m_weapons;
 
+    [Header("Explosion")]
+    [Tooltip("Only used for explosive weapons")]
+    [SerializeField] private GameObject m_explosionPrefab;
+    [SerializeField] private float m_explosionScale = 1;
+
+    private GameManager m_gameManager;
+    private HealthComponent m_healthComponent;
+
     [SerializeField] private KeyCode m_fire = KeyCode.Space;
 
     void Awake()
     {
         m_muzzle = transform.Find("MuzzlePosition");
         CurrentWeapon = m_weapons[0];
+        m_healthComponent = GetComponent<HealthComponent>();
+        m_gameManager = FindObjectOfType<GameManager>();
     }
 
     void Update()
@@ -25,6 +35,16 @@ public class Player : MonoBehaviour
         HandleInput();
 
         gameObject.transform.Translate(m_direction * m_moveSpeed * Time.deltaTime);
+
+        if (m_healthComponent.Health <= 0)
+        {
+            GameObject explosion = Instantiate(m_explosionPrefab, transform.position, Quaternion.Euler(0f, 0f, Random.Range(0, 360)));
+            explosion.transform.localScale *= m_explosionScale;
+
+            m_gameManager.GameOver(false);
+
+            Destroy(gameObject);
+        }
     }
 
     void HandleInput()

@@ -12,6 +12,7 @@ public class CameraScript : MonoBehaviour
 
     private Camera m_camera;
     private Star[] m_stars;
+    private GameManager m_gameManager;
 
     public enum FocusMode
     {
@@ -23,6 +24,17 @@ public class CameraScript : MonoBehaviour
     private void Awake()
     {
         m_stars = FindObjectsOfType<Star>();
+
+        if (FindObjectOfType<GameManager>() != null)
+        {
+            m_gameManager = FindObjectOfType<GameManager>();
+        }
+        else
+        {
+            GameObject newGameManager = new GameObject();
+            newGameManager.name = "GameManager";
+            m_gameManager = newGameManager.AddComponent<GameManager>();
+        }
     }
 
     void Start()
@@ -54,6 +66,7 @@ public class CameraScript : MonoBehaviour
             }
             else if (hit.collider != null && m_focusMode == FocusMode.PLANET && hit.collider.CompareTag("Planet"))
             {
+                m_gameManager.UpdateDifficultyMultiplier(hit.collider.GetComponent<Planet>().difficultyMulitplier);
                 SceneManager.LoadScene(1);
             }
         }

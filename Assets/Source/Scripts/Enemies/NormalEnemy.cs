@@ -24,10 +24,4 @@ public class NormalEnemy : Enemy
         m_currentSprite = (m_currentSprite + 1) % m_sprites.Length;
         m_spriteRenderer.sprite = m_sprites[m_currentSprite];
     }
-
-    protected override void OnDestroy()
-    {
-        CancelInvoke(nameof(Animate));
-        base.OnDestroy();
-    }
 }

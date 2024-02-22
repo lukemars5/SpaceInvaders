@@ -184,7 +184,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: fea02e59488b80d4cb3da9a4ad45545d, type: 2}
   - {fileID: 11400000, guid: 807f74de8a9861643ac3edbb9fcfe55a, type: 2}
   - {fileID: 11400000, guid: ab57ba353a89c2e478007ccff71d0f53, type: 2}
-  m_gameMode: 0
+  m_explosionPrefab: {fileID: 5027535958790119263, guid: 0741956273a0ab6438bcdf3d3bf4db9f, type: 3}
+  m_explosionScale: 0.6
   m_fire: 32
 --- !u!114 &8477102527705484481
 MonoBehaviour:
