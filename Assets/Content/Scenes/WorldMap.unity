@@ -258,6 +258,57 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5023fa72d0558ac40889095124ee10e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &82107906
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 82107908}
+  - component: {fileID: 82107907}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &82107907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 82107906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fa75af42eaab284da85266209009590, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  unlockedWeaponsKey:
+  - {fileID: 11400000, guid: 323eefa86d1b30b4f8300b73b2de9dcf, type: 2}
+  - {fileID: 11400000, guid: 394a4b99803ed3a439fd58aa45e957d3, type: 2}
+  - {fileID: 11400000, guid: 100f305744710a344a9aa3bf0e217c06, type: 2}
+  - {fileID: 11400000, guid: fea02e59488b80d4cb3da9a4ad45545d, type: 2}
+  - {fileID: 11400000, guid: 807f74de8a9861643ac3edbb9fcfe55a, type: 2}
+  unlockedWeaponsValue: 0100000000
+--- !u!4 &82107908
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 82107906}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 6
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &263434743
 GameObject:
   m_ObjectHideFlags: 0

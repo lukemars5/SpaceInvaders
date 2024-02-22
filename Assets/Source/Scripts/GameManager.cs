@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
@@ -8,6 +9,9 @@ public class GameManager : MonoBehaviour
     private int m_lives;
 
     public float DifficultyMultiplier { get; private set; }
+
+    public List<Weapon> m_unlockedWeaponsKey;
+    public List<bool> m_unlockedWeaponsValue;
 
     public GameObject Player { get; private set; }
 
