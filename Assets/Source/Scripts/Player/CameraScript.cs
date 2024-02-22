@@ -13,6 +13,7 @@ public class CameraScript : MonoBehaviour
     private Camera m_camera;
     private Star[] m_stars;
     private GameManager m_gameManager;
+    [SerializeField] private GameManager m_gameManagerPrefab;
 
     public enum FocusMode
     {
@@ -24,21 +25,19 @@ public class CameraScript : MonoBehaviour
     private void Awake()
     {
         m_stars = FindObjectsOfType<Star>();
+    }
 
+    void Start()
+    {
         if (FindObjectOfType<GameManager>() != null)
         {
             m_gameManager = FindObjectOfType<GameManager>();
         }
         else
         {
-            GameObject newGameManager = new GameObject();
-            newGameManager.name = "GameManager";
-            m_gameManager = newGameManager.AddComponent<GameManager>();
+            m_gameManager = Instantiate(m_gameManagerPrefab);
         }
-    }
 
-    void Start()
-    {
         m_camera = Camera.main;
         m_defaultZoom = m_camera.orthographicSize;
         m_defaultPosition = m_camera.transform.position;
