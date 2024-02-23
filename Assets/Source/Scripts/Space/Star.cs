@@ -5,6 +5,8 @@ public class Star : MonoBehaviour
 {
     public int PlanetCount { get; private set; }
 
+    private float m_overallDifficulty = 0;
+
     private Transform[] m_planets;
 
     void Awake()
@@ -15,7 +17,10 @@ public class Star : MonoBehaviour
         {
             m_planets[i] = transform.GetChild(i);
             m_planets[i].gameObject.SetActive(false);
+            m_overallDifficulty += m_planets[i].GetComponent<Planet>().DifficultyMultiplier;
         }
+
+        m_overallDifficulty /= transform.childCount;
     }
 
     public void ShowPlanets()
