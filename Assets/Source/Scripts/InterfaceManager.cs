@@ -1,6 +1,5 @@
 using System.Linq;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -56,7 +55,7 @@ public class InterfaceManager : MonoBehaviour
             }
         }
 
-        m_gameManager.SavePlayerStats();
+        m_gameManager.SavePlayerWeapons();
 
         unlockScreen.SetActive(false);
     }
