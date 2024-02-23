@@ -6,8 +6,8 @@ using UnityEngine.UI;
 
 public class InterfaceManager : MonoBehaviour
 {
-    private GameObject unlockScreen;
-    private TMP_Text livesText;
+    [SerializeField] private GameObject unlockScreen;
+    [SerializeField] private TMP_Text livesText;
     private Button lifeButton;
     private Button weaponButton;
 
@@ -15,21 +15,7 @@ public class InterfaceManager : MonoBehaviour
 
     void Awake()
     {
-        if (FindObjectOfType<GameManager>() != null)
-        {
-            m_gameManager = FindObjectOfType<GameManager>();
-        }
-        else
-        {
-            m_gameManager = new GameObject().AddComponent<GameManager>();
-            m_gameManager.name = m_gameManager.GetType().ToString();
-            m_gameManager.GetComponent<GameManager>().enabled = true;
-        }
-
-        unlockScreen = GameObject.Find("UnlockScreen");
-        livesText = GameObject.Find("LivesText").GetComponent<TMP_Text>();
-        lifeButton = GameObject.Find("AddLifeButton").GetComponent<Button>();
-        weaponButton = GameObject.Find("AddWeaponButton").GetComponent<Button>();
+        m_gameManager = GameManager.Instance;
     }
 
     private void Start()

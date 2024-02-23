@@ -7,6 +7,21 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
+    private static GameManager _instance;
+    public static GameManager Instance
+    {
+        get
+        {
+            if (!_instance)
+            {
+                _instance = new GameObject().AddComponent<GameManager>();
+                _instance.name = _instance.GetType().ToString();
+                DontDestroyOnLoad(_instance.gameObject);
+            }
+            return _instance;
+        }
+    }
+
     public int Lives;
 
     public float DifficultyMultiplier { get; private set; }
@@ -25,6 +40,8 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
+        //Instance = this;
+
         GetWeapons();
 
         DontDestroyOnLoad(gameObject);
@@ -55,11 +72,6 @@ public class GameManager : MonoBehaviour
             { weapons[4], false },
             { weapons[5], true },
         };
-
-        for (int i = 0; i < UnlockedWeapons.Count; i++)
-        {
-            Debug.Log("Weapon: " + UnlockedWeapons.ElementAt(i).Key.name + ", Position: " + i);
-        }
     }
 
     public void UpdateGameMode(int gameModeIndex)
