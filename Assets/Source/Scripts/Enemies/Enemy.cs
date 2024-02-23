@@ -16,8 +16,6 @@ public class Enemy : MonoBehaviour
         m_healthComponent = GetComponent<HealthComponent>();
     }
 
-
-
     private void Update()
     {
         if (m_healthComponent.Health <= 0)

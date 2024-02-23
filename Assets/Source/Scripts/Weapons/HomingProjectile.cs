@@ -19,7 +19,7 @@ public class HomingProjectile : Projectile
     protected override void Awake()
     {
         m_enemyManager = FindObjectOfType<EnemyManager>();
-        m_gameManager = FindObjectOfType<GameManager>();
+        m_gameManager = GameManager.Instance;
 
         base.Awake();
     }

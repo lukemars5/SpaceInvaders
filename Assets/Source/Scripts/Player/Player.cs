@@ -27,7 +27,7 @@ public class Player : MonoBehaviour
     {
         m_muzzle = transform.Find("MuzzlePosition");
         m_healthComponent = GetComponent<HealthComponent>();
-        m_gameManager = FindObjectOfType<GameManager>();
+        m_gameManager = GameManager.Instance;
     }
 
     private void Start()

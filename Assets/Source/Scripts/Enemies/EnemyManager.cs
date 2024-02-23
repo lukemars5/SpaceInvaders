@@ -27,7 +27,7 @@ public class EnemyManager : MonoBehaviour
 
     private void Awake()
     {
-        m_gameManager = FindObjectOfType<GameManager>();
+        m_gameManager = GameManager.Instance;
     }
 
     void Start()
