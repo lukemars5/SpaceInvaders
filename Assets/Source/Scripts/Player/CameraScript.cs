@@ -29,15 +29,7 @@ public class CameraScript : MonoBehaviour
 
     void Start()
     {
-        if (FindObjectOfType<GameManager>() != null)
-        {
-            m_gameManager = FindObjectOfType<GameManager>();
-        }
-        else
-        {
-            m_gameManager = Instantiate(m_gameManagerPrefab);
-        }
-
+        m_gameManager = FindObjectOfType<GameManager>();
         m_camera = Camera.main;
         m_defaultZoom = m_camera.orthographicSize;
         m_defaultPosition = m_camera.transform.position;

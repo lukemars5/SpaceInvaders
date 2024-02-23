@@ -3,6 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Weapon", menuName = "Weapon")]
 public class Weapon : ScriptableObject
 {
+    public int Id;
     public float Damage { get; private set; }
     public float DamageRadius { get; private set; }
     public float FireRate { get; private set; }

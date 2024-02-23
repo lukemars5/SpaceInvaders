@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class Player : MonoBehaviour
@@ -10,7 +12,6 @@ public class Player : MonoBehaviour
 
     private Transform m_muzzle;
     public Weapon CurrentWeapon { get; private set; }
-    [SerializeField] private Weapon[] m_weapons;
 
     [Header("Explosion")]
     [Tooltip("Only used for explosive weapons")]
@@ -31,7 +32,7 @@ public class Player : MonoBehaviour
 
     private void Start()
     {
-        CurrentWeapon = m_gameManager.m_unlockedWeaponsKey[0];
+        CurrentWeapon = m_gameManager.UnlockedWeapons.ElementAt(0).Key;
     }
 
     void Update()
@@ -91,29 +92,29 @@ public class Player : MonoBehaviour
 
     void SwitchWeapon()
     {
-        if (m_gameManager.m_unlockedWeaponsValue[0] && Input.GetKeyDown(KeyCode.Alpha1))
+        if (Input.GetKeyDown(KeyCode.Alpha1) && m_gameManager.UnlockedWeapons.ElementAt(0).Value)
         {
-            CurrentWeapon = m_gameManager.m_unlockedWeaponsKey[0];
+            CurrentWeapon = m_gameManager.UnlockedWeapons.ElementAt(0).Key;
         }
-        else if (m_gameManager.m_unlockedWeaponsValue[1] && Input.GetKeyDown(KeyCode.Alpha2))
+        else if (Input.GetKeyDown(KeyCode.Alpha2) && m_gameManager.UnlockedWeapons.ElementAt(1).Value)
         {
-            CurrentWeapon = m_gameManager.m_unlockedWeaponsKey[1];
+            CurrentWeapon = m_gameManager.UnlockedWeapons.ElementAt(1).Key;
         }
-        else if (m_gameManager.m_unlockedWeaponsValue[2] && Input.GetKeyDown(KeyCode.Alpha3))
+        else if (Input.GetKeyDown(KeyCode.Alpha3) && m_gameManager.UnlockedWeapons.ElementAt(2).Value)
         {
-            CurrentWeapon = m_gameManager.m_unlockedWeaponsKey[2];
+            CurrentWeapon = m_gameManager.UnlockedWeapons.ElementAt(2).Key;
         }
-        else if (m_gameManager.m_unlockedWeaponsValue[2] && Input.GetKeyDown(KeyCode.Alpha4))
+        else if (Input.GetKeyDown(KeyCode.Alpha4) && m_gameManager.UnlockedWeapons.ElementAt(3).Value)
         {
-            CurrentWeapon = m_gameManager.m_unlockedWeaponsKey[3];
+            CurrentWeapon = m_gameManager.UnlockedWeapons.ElementAt(3).Key;
         }
-        else if (m_gameManager.m_unlockedWeaponsValue[4] && Input.GetKeyDown(KeyCode.Alpha5))
+        else if (Input.GetKeyDown(KeyCode.Alpha5) && m_gameManager.UnlockedWeapons.ElementAt(4).Value)
         {
-            CurrentWeapon = m_gameManager.m_unlockedWeaponsKey[4];
+            CurrentWeapon = m_gameManager.UnlockedWeapons.ElementAt(4).Key;
         }
-        else if (m_gameManager.m_unlockedWeaponsValue[5] && Input.GetKeyDown(KeyCode.Alpha9))
+        else if (Input.GetKeyDown(KeyCode.Alpha9) && m_gameManager.UnlockedWeapons.ElementAt(5).Value)
         {
-            CurrentWeapon = m_gameManager.m_unlockedWeaponsKey[5];
+            CurrentWeapon = m_gameManager.UnlockedWeapons.ElementAt(5).Key;
         }
     }
 }
