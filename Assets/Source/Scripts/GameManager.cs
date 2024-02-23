@@ -1,24 +1,21 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using TMPro;
-using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
-    private int m_lives;
+    public int Lives;
 
     public float DifficultyMultiplier { get; private set; }
 
-    private bool m_didPlayerWin = false;
+    public bool DidPlayerWin = false;
 
-    public List<Weapon> m_unlockedWeaponsKey;
-    public List<bool> m_unlockedWeaponsValue;
+    public Dictionary<Weapon, bool> UnlockedWeapons;
 
     public GameObject Player { get; private set; }
-
-    private GameMode m_gameMode;
 
     public enum GameMode
     {
@@ -26,11 +23,16 @@ public class GameManager : MonoBehaviour
         GAMEPLAY
     };
 
+    private void Awake()
+    {
+        GetWeapons();
+
+        DontDestroyOnLoad(gameObject);
+    }
+
     void Start()
     {
         UpdateGameMode(SceneManager.GetActiveScene().buildIndex);
-
-        DontDestroyOnLoad(gameObject);
     }
 
     private void OnLevelWasLoaded(int level)
@@ -38,39 +40,44 @@ public class GameManager : MonoBehaviour
         UpdateGameMode(level);
     }
 
+    private void GetWeapons()
+    {
+        Weapon[] weapons = Resources.LoadAll<Weapon>("Weapons/");
+
+        Array.Sort(weapons, delegate (Weapon x, Weapon y) { return x.Id.CompareTo(y.Id); });
+
+        UnlockedWeapons = new Dictionary<Weapon, bool>()
+        {
+            { weapons[0], true },
+            { weapons[1], false },
+            { weapons[2], false },
+            { weapons[3], false },
+            { weapons[4], false },
+            { weapons[5], true },
+        };
+
+        for (int i = 0; i < UnlockedWeapons.Count; i++)
+        {
+            Debug.Log("Weapon: " + UnlockedWeapons.ElementAt(i).Key.name + ", Position: " + i);
+        }
+    }
+
     public void UpdateGameMode(int gameModeIndex)
     {
         switch (gameModeIndex)
         {
             case 0:
-                m_gameMode = GameMode.SPACEMAP;
-
-                GameObject unlockScreen = GameObject.Find("UnlockScreen");
-                Button lifeButton = GameObject.Find("AddLifeButton").GetComponent<Button>();
-                Button weaponButton = GameObject.Find("AddWeaponButton").GetComponent<Button>();
-
-                lifeButton.onClick.AddListener(AddLife);
-                weaponButton.onClick.AddListener(AddWeapon);
-                unlockScreen.SetActive(false);
-
                 DifficultyMultiplier = 1;
                 Player = null;
 
-                if (m_didPlayerWin)
-                {
-                    unlockScreen.SetActive(true);
-                }
-
                 LoadPlayerStats();
-                UpdateUI();
 
-                if (m_lives <= 0)
+                if (Lives <= 0)
                 {
                     PlayerPrefs.DeleteAll();
                 }
                 break;
             case 1:
-                m_gameMode = GameMode.GAMEPLAY;
                 Player = GameObject.FindGameObjectWithTag("Player");
                 break;
             default:
@@ -86,11 +93,11 @@ public class GameManager : MonoBehaviour
 
     public void GameOver(bool didWin)
     {
-        m_didPlayerWin = didWin;
+        DidPlayerWin = didWin;
 
-        if (!m_didPlayerWin)
+        if (!DidPlayerWin)
         {
-            m_lives--;
+            Lives--;
         }
 
         SavePlayerStats();
@@ -107,46 +114,11 @@ public class GameManager : MonoBehaviour
 
     private void LoadPlayerStats()
     {
-        m_lives = PlayerPrefs.GetInt("Lives", 1);
+        Lives = PlayerPrefs.GetInt("Lives", 1);
     }
 
-    private void SavePlayerStats()
+    public void SavePlayerStats()
     {
-        PlayerPrefs.SetInt("Lives", m_lives);
-    }
-
-    private void UpdateUI()
-    {
-        TMP_Text livesText = GameObject.Find("LivesText").GetComponent<TMP_Text>();
-        livesText.text = "Lives: " + m_lives;
-    }
-
-    public void AddLife()
-    {
-        m_lives++;
-
-        SavePlayerStats();
-        UpdateUI();
-
-        GameObject unlockScreen = GameObject.Find("UnlockScreen");
-        unlockScreen.SetActive(false);
-    }
-
-    public void AddWeapon()
-    {
-        for (int i = 0; i < m_unlockedWeaponsKey.Count; i++)
-        {
-            if (!m_unlockedWeaponsValue[i])
-            {
-                m_unlockedWeaponsValue[i] = true;
-                break;
-            }
-        }
-
-        SavePlayerStats();
-        UpdateUI();
-
-        GameObject unlockScreen = GameObject.Find("UnlockScreen");
-        unlockScreen.SetActive(false);
+        PlayerPrefs.SetInt("Lives", Lives);
     }
 }

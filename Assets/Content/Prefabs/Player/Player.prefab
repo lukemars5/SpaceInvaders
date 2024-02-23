@@ -177,13 +177,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_moveSpeed: 8
-  m_weapons:
-  - {fileID: 11400000, guid: 323eefa86d1b30b4f8300b73b2de9dcf, type: 2}
-  - {fileID: 11400000, guid: 394a4b99803ed3a439fd58aa45e957d3, type: 2}
-  - {fileID: 11400000, guid: 100f305744710a344a9aa3bf0e217c06, type: 2}
-  - {fileID: 11400000, guid: fea02e59488b80d4cb3da9a4ad45545d, type: 2}
-  - {fileID: 11400000, guid: 807f74de8a9861643ac3edbb9fcfe55a, type: 2}
-  - {fileID: 11400000, guid: ab57ba353a89c2e478007ccff71d0f53, type: 2}
+  m_weapons: []
   m_explosionPrefab: {fileID: 5027535958790119263, guid: 0741956273a0ab6438bcdf3d3bf4db9f, type: 3}
   m_explosionScale: 0.6
   m_fire: 32
@@ -200,5 +194,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_maxHealth: 100
-  m_explosionPrefab: {fileID: 5027535958790119263, guid: 0741956273a0ab6438bcdf3d3bf4db9f, type: 3}
-  m_explosionScale: 0.6

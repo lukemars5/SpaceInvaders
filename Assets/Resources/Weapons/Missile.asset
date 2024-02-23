@@ -10,14 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8bbcb2b5acd53014599312ee374d073a, type: 3}
-  m_Name: ClusterRocket
+  m_Name: Missile
   m_EditorClassIdentifier: 
-  m_name: Cluster Rocket
+  Id: 3
+  m_name: Missile
   m_damage: 75
   m_damageRadius: 2.5
-  m_projectilesPerShot: 3
+  m_projectilesPerShot: 1
   m_fireRate: 60
-  m_spread: 15
+  m_spread: 2
   m_isExplosive: 1
-  m_projectile: {fileID: 791866958179328457, guid: f0e8a160765528541ac3ebcec217b602, type: 3}
+  m_projectile: {fileID: 791866958179328457, guid: 552dc8c3972e8c14abbe2850dc5ae7cd, type: 3}
   fireMode: 0
