@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bbcb2b5acd53014599312ee374d073a, type: 3}
   m_Name: ClusterRocket
   m_EditorClassIdentifier: 
-  Id: 4
+  Id: 2
   m_name: Cluster Rocket
   m_damage: 75
   m_damageRadius: 2.5

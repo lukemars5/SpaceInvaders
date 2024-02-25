@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bbcb2b5acd53014599312ee374d073a, type: 3}
   m_Name: Shotgun
   m_EditorClassIdentifier: 
-  Id: 2
+  Id: 1
   m_name: Shotgun
   m_damage: 35
   m_damageRadius: 0
