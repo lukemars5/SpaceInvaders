@@ -20,8 +20,6 @@ public class Star : MonoBehaviour
         }
 
         AverageDifficulty /= transform.childCount;
-
-        Debug.Log("Overall difficulty of " + name + " is " + AverageDifficulty);
     }
 
     public void ShowPlanets()
