@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bbcb2b5acd53014599312ee374d073a, type: 3}
   m_Name: AutomaticLaser
   m_EditorClassIdentifier: 
-  Id: 1
+  Id: 3
   m_name: Automatic Laser
   m_damage: 8.75
   m_damageRadius: 0

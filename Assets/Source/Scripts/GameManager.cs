@@ -40,7 +40,7 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        GetWeapons();
+        LoadPlayerWeapons();
 
         DontDestroyOnLoad(gameObject);
     }
@@ -55,23 +55,6 @@ public class GameManager : MonoBehaviour
         UpdateGameMode(level);
     }
 
-    private void GetWeapons()
-    {
-        Weapon[] weapons = Resources.LoadAll<Weapon>("Weapons/");
-
-        Array.Sort(weapons, delegate (Weapon x, Weapon y) { return x.Id.CompareTo(y.Id); });
-
-        UnlockedWeapons = new Dictionary<Weapon, bool>()
-        {
-            { weapons[0], true },
-            { weapons[1], Convert.ToBoolean(PlayerPrefs.GetInt("AutoLaserUnlocked", 0)) },
-            { weapons[2], Convert.ToBoolean(PlayerPrefs.GetInt("ShotgunUnlocked", 0)) },
-            { weapons[3], Convert.ToBoolean(PlayerPrefs.GetInt("MissileUnlocked", 0)) },
-            { weapons[4], Convert.ToBoolean(PlayerPrefs.GetInt("ClusterRocketUnlocked", 0)) },
-            { weapons[5], true },
-        };
-    }
-
     public void UpdateGameMode(int gameModeIndex)
     {
         switch (gameModeIndex)
@@ -81,6 +64,7 @@ public class GameManager : MonoBehaviour
                 Player = null;
 
                 LoadPlayerStats();
+                LoadPlayerWeapons();
                 break;
             case 1:
                 Player = GameObject.FindGameObjectWithTag("Player");
@@ -110,7 +94,7 @@ public class GameManager : MonoBehaviour
                 Lives = 1;
             }
         }
-        
+
         SavePlayerStats();
 
         StartCoroutine(LoadNewScene(0));
@@ -133,11 +117,28 @@ public class GameManager : MonoBehaviour
         PlayerPrefs.SetInt("Lives", Lives);
     }
 
+    private void LoadPlayerWeapons()
+    {
+        Weapon[] weapons = Resources.LoadAll<Weapon>("Weapons/");
+
+        Array.Sort(weapons, delegate (Weapon x, Weapon y) { return x.Id.CompareTo(y.Id); });
+
+        UnlockedWeapons = new Dictionary<Weapon, bool>()
+        {
+            { weapons[0], true },
+            { weapons[1], Convert.ToBoolean(PlayerPrefs.GetInt("ShotgunUnlocked", 0)) },
+            { weapons[2], Convert.ToBoolean(PlayerPrefs.GetInt("ClusterRocketUnlocked", 0)) },
+            { weapons[3], Convert.ToBoolean(PlayerPrefs.GetInt("AutoLaserUnlocked", 0)) },
+            { weapons[4], Convert.ToBoolean(PlayerPrefs.GetInt("MissileUnlocked", 0)) },
+            { weapons[5], true },
+        };
+    }
+
     public void SavePlayerWeapons()
     {
-        PlayerPrefs.SetInt("AutoLaserUnlocked", Convert.ToInt16(UnlockedWeapons.ElementAt(1).Value));
-        PlayerPrefs.SetInt("ShotgunUnlocked", Convert.ToInt16(UnlockedWeapons.ElementAt(2).Value));
-        PlayerPrefs.SetInt("MissileUnlocked", Convert.ToInt16(UnlockedWeapons.ElementAt(3).Value));
-        PlayerPrefs.SetInt("ClusterRocketUnlocked", Convert.ToInt16(UnlockedWeapons.ElementAt(4).Value));
+        PlayerPrefs.SetInt("ShotgunUnlocked", Convert.ToInt16(UnlockedWeapons.ElementAt(1).Value));
+        PlayerPrefs.SetInt("ClusterRocketUnlocked", Convert.ToInt16(UnlockedWeapons.ElementAt(2).Value));
+        PlayerPrefs.SetInt("AutoLaserUnlocked", Convert.ToInt16(UnlockedWeapons.ElementAt(3).Value));
+        PlayerPrefs.SetInt("MissileUnlocked", Convert.ToInt16(UnlockedWeapons.ElementAt(4).Value));
     }
 }
