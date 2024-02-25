@@ -1,11 +1,10 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class Star : MonoBehaviour
 {
     public int PlanetCount { get; private set; }
 
-    private float m_overallDifficulty = 0;
+    public float AverageDifficulty { get; private set; }
 
     private Transform[] m_planets;
 
@@ -17,10 +16,12 @@ public class Star : MonoBehaviour
         {
             m_planets[i] = transform.GetChild(i);
             m_planets[i].gameObject.SetActive(false);
-            m_overallDifficulty += m_planets[i].GetComponent<Planet>().DifficultyMultiplier;
+            AverageDifficulty += m_planets[i].GetComponent<Planet>().DifficultyMultiplier;
         }
 
-        m_overallDifficulty /= transform.childCount;
+        AverageDifficulty /= transform.childCount;
+
+        Debug.Log("Overall difficulty of " + name + " is " + AverageDifficulty);
     }
 
     public void ShowPlanets()
