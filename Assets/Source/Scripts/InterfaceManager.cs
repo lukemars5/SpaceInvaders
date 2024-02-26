@@ -5,6 +5,7 @@ using UnityEngine;
 public class InterfaceManager : MonoBehaviour
 {
     [SerializeField] private GameObject unlockScreen;
+    [SerializeField] private GameObject gameOverScreen;
     [SerializeField] private TMP_Text livesText;
     [SerializeField] private TMP_Text nameText;
 
@@ -17,6 +18,8 @@ public class InterfaceManager : MonoBehaviour
 
     private void Start()
     {
+        gameOverScreen.SetActive(false);
+
         if (m_gameManager.DidPlayerWin)
         {
             unlockScreen.SetActive(true);
@@ -24,6 +27,16 @@ public class InterfaceManager : MonoBehaviour
         else
         {
             unlockScreen.SetActive(false);
+
+            if (m_gameManager.Lives <= 0)
+            {
+                gameOverScreen.SetActive(true);
+
+                PlayerPrefs.DeleteAll();
+                m_gameManager.Lives = 1;
+
+                m_gameManager.SavePlayerStats();
+            }
         }
     }
 

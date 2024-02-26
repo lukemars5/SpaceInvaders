@@ -87,12 +87,6 @@ public class GameManager : MonoBehaviour
         if (!DidPlayerWin)
         {
             Lives--;
-
-            if (Lives <= 0)
-            {
-                PlayerPrefs.DeleteAll();
-                Lives = 1;
-            }
         }
 
         SavePlayerStats();
