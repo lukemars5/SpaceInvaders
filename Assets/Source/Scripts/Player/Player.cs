@@ -1,5 +1,6 @@
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Player : MonoBehaviour
 {
@@ -20,6 +21,9 @@ public class Player : MonoBehaviour
 
     private GameManager m_gameManager;
     private HealthComponent m_healthComponent;
+    private GameObject m_hotbar;
+    private GameObject[] m_hotbarArray;
+    private Color m_selectedColour = new Color(1f, 1f, 1f, 16f / 255f);
 
     [SerializeField] private KeyCode m_fire = KeyCode.Space;
 
@@ -33,6 +37,14 @@ public class Player : MonoBehaviour
         for (int i = 0; i < m_muzzlePositions.Length; i++)
         {
             m_muzzlePositions[i] = transform.GetChild(i).transform;
+        }
+
+        m_hotbar = GameObject.Find("Hotbar");
+        m_hotbarArray = new GameObject[m_hotbar.transform.childCount];
+
+        for (int i = 0; i < m_hotbarArray.Length; i++)
+        {
+            m_hotbarArray[i] = m_hotbar.transform.GetChild(i).gameObject;
         }
     }
 
@@ -57,6 +69,8 @@ public class Player : MonoBehaviour
 
             Destroy(gameObject);
         }
+
+        UpdateHotbar();
     }
 
     void HandleInput()
@@ -90,6 +104,20 @@ public class Player : MonoBehaviour
         }
 
         SwitchWeapon();
+    }
+
+    private void UpdateHotbar()
+    {
+        for (int i = 0; i < m_hotbarArray.Length; i++)
+        {
+            Image image = m_hotbarArray[i].GetComponent<Image>();
+            image.color = Color.clear;
+
+            if (CurrentWeapon.Id == i)
+            {
+                image.color = m_selectedColour;
+            }
+        }
     }
 
     void ResetCanFire()

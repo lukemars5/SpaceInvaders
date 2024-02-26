@@ -2,8 +2,6 @@ using UnityEngine;
 
 public class Star : MonoBehaviour
 {
-    public int PlanetCount { get; private set; }
-
     public float AverageDifficulty { get; private set; }
 
     private Transform[] m_planets;
