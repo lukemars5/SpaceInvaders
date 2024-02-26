@@ -76,9 +76,10 @@ public class InterfaceManager : MonoBehaviour
     {
         var gradient = new Gradient();
 
-        var colours = new GradientColorKey[2];
-        colours[0] = new GradientColorKey(Color.red, 0f);
-        colours[1] = new GradientColorKey(Color.green, 1f);
+        var colours = new GradientColorKey[3];
+        colours[0] = new GradientColorKey(Color.red, 0.25f);
+        colours[1] = new GradientColorKey(Color.yellow, 0.625f);
+        colours[2] = new GradientColorKey(Color.green, 1f);
 
         gradient.SetKeys(colours, gradient.alphaKeys);
 

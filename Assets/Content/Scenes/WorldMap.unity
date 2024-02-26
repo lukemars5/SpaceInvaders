@@ -1896,7 +1896,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26031c8013420ec4b890d231f6efd41c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DifficultyMultiplier: 0.65
+  DifficultyMultiplier: 0.75
 --- !u!58 &997783598
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -2185,7 +2185,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26031c8013420ec4b890d231f6efd41c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DifficultyMultiplier: 0.3
+  DifficultyMultiplier: 0.4
 --- !u!1 &1166429500
 GameObject:
   m_ObjectHideFlags: 0
@@ -2319,7 +2319,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26031c8013420ec4b890d231f6efd41c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DifficultyMultiplier: 0.25
+  DifficultyMultiplier: 0.35
 --- !u!1 &1206955956
 GameObject:
   m_ObjectHideFlags: 0
@@ -3283,7 +3283,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26031c8013420ec4b890d231f6efd41c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DifficultyMultiplier: 0.1
+  DifficultyMultiplier: 0.25
 --- !u!1 &2091053289
 GameObject:
   m_ObjectHideFlags: 0
