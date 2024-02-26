@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -11,6 +10,7 @@ public class Player : MonoBehaviour
     private Vector2 m_direction;
 
     private Transform m_muzzle;
+    private Transform[] m_muzzlePositions;
     public Weapon CurrentWeapon { get; private set; }
 
     [Header("Explosion")]
@@ -25,14 +25,21 @@ public class Player : MonoBehaviour
 
     void Awake()
     {
-        m_muzzle = transform.Find("MuzzlePosition");
         m_healthComponent = GetComponent<HealthComponent>();
         m_gameManager = GameManager.Instance;
+
+        m_muzzlePositions = new Transform[transform.childCount];
+
+        for (int i = 0; i < m_muzzlePositions.Length; i++)
+        {
+            m_muzzlePositions[i] = transform.GetChild(i).transform;
+        }
     }
 
     private void Start()
     {
         CurrentWeapon = m_gameManager.UnlockedWeapons.ElementAt(0).Key;
+        m_muzzle = m_muzzlePositions[0];
     }
 
     void Update()
@@ -88,6 +95,15 @@ public class Player : MonoBehaviour
     void ResetCanFire()
     {
         m_canFire = true;
+
+        if (m_muzzle == m_muzzlePositions[0])
+        {
+            m_muzzle = m_muzzlePositions[1];
+        }
+        else if (m_muzzle == m_muzzlePositions[1])
+        {
+            m_muzzle = m_muzzlePositions[0];
+        }
     }
 
     void SwitchWeapon()
