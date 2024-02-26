@@ -164,3 +164,5 @@ MonoBehaviour:
   m_explosionPrefab: {fileID: 4810291892548058926, guid: c80eb12acef837e4fa8ef7ff5ad85821, type: 3}
   m_explosionScale: 1
   m_speed: 4
+  m_firingDelay: 10
+  m_weapon: {fileID: 791866958179328457, guid: 4530f8ef223ed074d95fff91dec361c3, type: 3}

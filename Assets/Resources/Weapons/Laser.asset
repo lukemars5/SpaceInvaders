@@ -12,11 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bbcb2b5acd53014599312ee374d073a, type: 3}
   m_Name: Laser
   m_EditorClassIdentifier: 
+  Id: 0
   m_name: Laser
   m_damage: 35
   m_damageRadius: 0
-  m_fireRate: 200
   m_projectilesPerShot: 1
+  m_fireRate: 200
   m_spread: 3
-  m_projectile: {fileID: 791866958179328457, guid: 81bfb2e3ff56ccc458048991f99d0642, type: 3}
+  m_isExplosive: 0
+  m_projectile: {fileID: 1730647487577387759, guid: 709575be211217a47b319e525bfc7423, type: 3}
   fireMode: 0

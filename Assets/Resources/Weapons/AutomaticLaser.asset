@@ -20,5 +20,5 @@ MonoBehaviour:
   m_fireRate: 800
   m_spread: 7
   m_isExplosive: 0
-  m_projectile: {fileID: 791866958179328457, guid: 81bfb2e3ff56ccc458048991f99d0642, type: 3}
+  m_projectile: {fileID: 1730647487577387759, guid: 709575be211217a47b319e525bfc7423, type: 3}
   fireMode: 1
