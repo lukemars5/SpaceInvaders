@@ -42,7 +42,7 @@ public class InterfaceManager : MonoBehaviour
         {
             Star star = hit.collider.GetComponent<Star>();
 
-            nameText.text = star.name;
+            nameText.text = star.name + " - " + star.transform.childCount + " Planets";
             nameText.color = GetDifficultyColour(star.AverageDifficulty);
         }
         else if (hit.collider != null && hit.collider.GetComponent<Planet>())
