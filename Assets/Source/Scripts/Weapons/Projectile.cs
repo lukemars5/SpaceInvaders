@@ -109,9 +109,4 @@ public class Projectile : MonoBehaviour
         GameObject explosion = Instantiate(m_explosionPrefab, transform.position, Quaternion.Euler(0f, 0f, Random.Range(0, 360)));
         explosion.transform.localScale *= m_explosionScale;
     }
-
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.DrawWireSphere(transform.position, m_firedWeapon.DamageRadius);
-    }
 }
