@@ -63,7 +63,14 @@ public class CameraScript : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            ResetCamera();
+            if (m_focusMode != FocusMode.WORLD)
+            {
+                ResetCamera();
+            }
+            else
+            {
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex - 1);
+            }
         }
     }
 

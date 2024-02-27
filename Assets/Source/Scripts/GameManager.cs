@@ -63,13 +63,22 @@ public class GameManager : MonoBehaviour
                 DifficultyMultiplier = 1;
                 Player = null;
 
+                Cursor.visible = true;
+                Cursor.lockState = CursorLockMode.None;
+
                 LoadPlayerStats();
                 LoadPlayerWeapons();
                 break;
             case 2:
                 Player = GameObject.FindGameObjectWithTag("Player");
+
+                Cursor.visible = false;
+                Cursor.lockState = CursorLockMode.Locked;
                 break;
             default:
+                Cursor.visible = true;
+                Cursor.lockState = CursorLockMode.None;
+
                 Debug.Log("Error: invalid game mode index");
                 break;
         }

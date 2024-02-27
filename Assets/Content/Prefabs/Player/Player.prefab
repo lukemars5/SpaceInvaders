@@ -149,7 +149,7 @@ MonoBehaviour:
   m_moveSpeed: 8
   m_explosionPrefab: {fileID: 5027535958790119263, guid: 0741956273a0ab6438bcdf3d3bf4db9f, type: 3}
   m_explosionScale: 0.6
-  m_fire: 32
+  m_fire: 323
 --- !u!114 &413627775438982976
 MonoBehaviour:
   m_ObjectHideFlags: 0
