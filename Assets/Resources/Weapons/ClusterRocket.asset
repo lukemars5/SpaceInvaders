@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Id: 2
   m_name: Cluster Rocket
-  m_damage: 75
+  m_damage: 60
   m_damageRadius: 2.5
   m_projectilesPerShot: 3
   m_fireRate: 60

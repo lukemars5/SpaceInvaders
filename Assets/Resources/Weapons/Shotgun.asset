@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Id: 1
   m_name: Shotgun
-  m_damage: 35
+  m_damage: 70
   m_damageRadius: 0
   m_projectilesPerShot: 3
   m_fireRate: 200

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Id: 0
   m_name: Laser
-  m_damage: 35
+  m_damage: 50
   m_damageRadius: 0
   m_projectilesPerShot: 1
   m_fireRate: 200

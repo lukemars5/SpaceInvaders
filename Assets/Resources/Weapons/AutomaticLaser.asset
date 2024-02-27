@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Id: 3
   m_name: Automatic Laser
-  m_damage: 8.75
+  m_damage: 12
   m_damageRadius: 0
   m_projectilesPerShot: 1
   m_fireRate: 800
