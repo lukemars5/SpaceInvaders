@@ -59,14 +59,14 @@ public class GameManager : MonoBehaviour
     {
         switch (gameModeIndex)
         {
-            case 0:
+            case 1:
                 DifficultyMultiplier = 1;
                 Player = null;
 
                 LoadPlayerStats();
                 LoadPlayerWeapons();
                 break;
-            case 1:
+            case 2:
                 Player = GameObject.FindGameObjectWithTag("Player");
                 break;
             default:
@@ -91,7 +91,7 @@ public class GameManager : MonoBehaviour
 
         SavePlayerStats();
 
-        StartCoroutine(LoadNewScene(0));
+        StartCoroutine(LoadNewScene(SceneManager.GetActiveScene().buildIndex - 1));
     }
 
     IEnumerator LoadNewScene(int level)

@@ -57,7 +57,7 @@ public class CameraScript : MonoBehaviour
             else if (hit.collider != null && m_focusMode == FocusMode.PLANET && hit.collider.CompareTag("Planet"))
             {
                 m_gameManager.UpdateDifficultyMultiplier(hit.collider.GetComponent<Planet>().DifficultyMultiplier);
-                SceneManager.LoadScene(1);
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
             }
         }
 
