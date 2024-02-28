@@ -73,6 +73,15 @@ public class Player : MonoBehaviour
         UpdateHotbar();
     }
 
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Enemy"))
+        {
+            collision.gameObject.GetComponent<HealthComponent>().TakeDamage(5000);
+            m_healthComponent.TakeDamage(5000);
+        }
+    }
+
     void HandleInput()
     {
         m_direction = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));

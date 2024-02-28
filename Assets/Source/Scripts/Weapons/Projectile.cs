@@ -11,7 +11,8 @@ public class Projectile : MonoBehaviour
 
     protected ProjectileOwner m_owner;
 
-    [Header("Explosion")][Tooltip("Only used for explosive weapons")]
+    [Header("Explosion")]
+    [Tooltip("Only used for explosive weapons")]
     [SerializeField] private GameObject m_explosionPrefab;
     [SerializeField] private float m_explosionScale = 1;
 
@@ -82,6 +83,15 @@ public class Projectile : MonoBehaviour
         else if (collision.CompareTag("Player") && m_owner == ProjectileOwner.Enemy)
         {
             collision.GetComponent<HealthComponent>().TakeDamage(100);
+            Destroy(gameObject);
+        }
+        else if (collision.CompareTag("PlayerProjectile") || collision.CompareTag("EnemyProjectile"))
+        {
+            if (m_firedWeapon && m_firedWeapon.IsExplosive)
+            {
+                Explode();
+            }
+
             Destroy(gameObject);
         }
     }
