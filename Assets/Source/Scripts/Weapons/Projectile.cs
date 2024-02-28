@@ -85,7 +85,7 @@ public class Projectile : MonoBehaviour
             collision.GetComponent<HealthComponent>().TakeDamage(100);
             Destroy(gameObject);
         }
-        else if (collision.CompareTag("PlayerProjectile") || collision.CompareTag("EnemyProjectile"))
+        else if (gameObject.CompareTag("PlayerProjectile") && collision.CompareTag("EnemyProjectile"))
         {
             if (m_firedWeapon && m_firedWeapon.IsExplosive)
             {
@@ -93,6 +93,7 @@ public class Projectile : MonoBehaviour
             }
 
             Destroy(gameObject);
+            Destroy(collision.gameObject);
         }
     }
 
