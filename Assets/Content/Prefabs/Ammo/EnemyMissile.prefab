@@ -174,4 +174,4 @@ MonoBehaviour:
   m_speed: 0
   m_explosionPrefab: {fileID: 4810291892548058926, guid: c80eb12acef837e4fa8ef7ff5ad85821, type: 3}
   m_explosionScale: 0.5
-  m_rotateSpeed: 180
+  m_rotateSpeed: 160

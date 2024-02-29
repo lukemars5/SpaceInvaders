@@ -123,14 +123,14 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.4, y: 0.69}
+    oldSize: {x: 0.625, y: 1.078125}
     newSize: {x: 0.125, y: 0.375}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.4, y: 0.69}
+  m_Size: {x: 0.625, y: 1.078125}
   m_EdgeRadius: 0
 --- !u!50 &9147759678646763696
 Rigidbody2D:
@@ -171,6 +171,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5f2979ed1904c84eb4a1fd667455508, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_speed: 10
+  m_speed: 7.5
   m_explosionPrefab: {fileID: 4810291892548058926, guid: c80eb12acef837e4fa8ef7ff5ad85821, type: 3}
   m_explosionScale: 0.5

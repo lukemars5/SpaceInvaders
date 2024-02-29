@@ -171,6 +171,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5f2979ed1904c84eb4a1fd667455508, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_speed: 20
+  m_speed: 15
   m_explosionPrefab: {fileID: 0}
   m_explosionScale: 0
