@@ -25,6 +25,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: 811a752a251b8704c920d835580112ce, type: 3}
     - target: {fileID: 2172734952473028896, guid: 9a6ef7fcec3e2954e87bf60fd76a6b0e, type: 3}
+      propertyPath: MaxHealth
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 2172734952473028896, guid: 9a6ef7fcec3e2954e87bf60fd76a6b0e, type: 3}
       propertyPath: m_maxHealth
       value: 350
       objectReference: {fileID: 0}

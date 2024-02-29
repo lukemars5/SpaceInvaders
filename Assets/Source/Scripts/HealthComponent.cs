@@ -2,12 +2,12 @@ using UnityEngine;
 
 public class HealthComponent : MonoBehaviour
 {
-    [SerializeField] private float m_maxHealth;
+    public float MaxHealth;
     public float Health { get; private set; }
 
     void Awake()
     {
-        Health = m_maxHealth;
+        Health = MaxHealth;
     }
 
     public void TakeDamage(float damage)

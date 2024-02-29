@@ -10,6 +10,7 @@ TagManager:
   - CelestialBody
   - Planet
   - Star
+  - Bunker
   layers:
   - Default
   - TransparentFX

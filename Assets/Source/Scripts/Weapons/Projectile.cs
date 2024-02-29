@@ -85,6 +85,12 @@ public class Projectile : MonoBehaviour
             collision.GetComponent<HealthComponent>().TakeDamage(100);
             Destroy(gameObject);
         }
+        else if (collision.CompareTag("Bunker"))
+        {
+            Destroy(gameObject);
+            collision.gameObject.GetComponent<HealthComponent>().TakeDamage(50);
+            collision.gameObject.GetComponent<Bunker>().UpdateColour();
+        }
         else if (gameObject.CompareTag("PlayerProjectile") && collision.CompareTag("EnemyProjectile"))
         {
             if (m_firedWeapon && m_firedWeapon.IsExplosive)
