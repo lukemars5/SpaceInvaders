@@ -67,7 +67,8 @@ public class EnemyManager : MonoBehaviour
 
     private void Update()
     {
-        float leftEdge = Camera.main.ViewportToWorldPoint(Vector2.zero).x;
+        float bottomEdge = Camera.main.ViewportToWorldPoint(Vector2.zero).x;
+        float leftEdge = bottomEdge;
         float rightEdge = Camera.main.ViewportToWorldPoint(Vector2.right).x;
 
         transform.position += m_direction * m_speed.Evaluate(m_percentKilled) * Time.deltaTime;
@@ -86,6 +87,12 @@ public class EnemyManager : MonoBehaviour
             else if (m_direction == Vector3.left && enemy.position.x <= leftEdge + 1)
             {
                 AdvanceRow();
+            }
+
+            if (enemy.position.y <= bottomEdge && !m_gameOverCalled)
+            {
+                m_gameManager.GameOver(false);
+                m_gameOverCalled = true;
             }
         }
 
