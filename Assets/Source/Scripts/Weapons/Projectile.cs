@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
-    public float m_speed;
+    [SerializeField] protected float m_speed;
 
     protected Vector3 m_direction;
 
